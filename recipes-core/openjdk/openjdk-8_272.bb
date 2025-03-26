@@ -10,9 +10,17 @@ do_install() {
     mkdir -p ${D}${JDK_HOME}
     cp -rp ${B}/images/j2sdk-image/* ${D}${JDK_HOME}
     chown -R root:root ${D}${JDK_HOME}
-    install -m644 ${WORKDIR}/jvm.cfg  ${D}${JDK_HOME}/jre/lib/${JDK_ARCH}/
+    install -m644 ${UNPACKDIR}/jvm.cfg  ${D}${JDK_HOME}/jre/lib/${JDK_ARCH}/
     find ${D}${JDK_HOME} -name "*.debuginfo" -exec rm {} \;
 }
+
+do_package_qa_fix() {
+    # Fix QA Issue: File X in package openjdk-8-src contains reference to TMPDIR [buildpaths]
+    sed -i 's|${S}/||' "${B}/hotspot/linux_amd64_compiler2/generated/adfiles/dfa_x86_64.cpp"
+    sed -i 's|${S}/||' "${B}/hotspot/linux_amd64_compiler2/generated/adfiles/ad_x86_64.cpp"
+    sed -i 's|${S}/||' "${B}/hotspot/linux_amd64_compiler2/generated/adfiles/ad_x86_64.hpp"
+}
+addtask do_package_qa_fix after do_install before do_package
 
 PACKAGES:append = " \
     ${PN}-demo \

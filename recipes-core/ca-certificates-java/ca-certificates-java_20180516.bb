@@ -1,7 +1,7 @@
 SUMMARY = "Common CA certificates (JKS trustStore)"
 DESCRIPTION = "This package uses the hooks of the ca-certificates \
 package to update the cacerts JKS trustStore used for many java runtimes."
-LICENSE = "GPLv2+"
+LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "\
 	file://debian/copyright;md5=ab0f6b6900f6564dc3e273dfa36fcc72 \
 	file://src/main/java/org/debian/security/InvalidKeystorePasswordException.java;endline=17;md5=f9150bf1ca3139a38ddb54f9e1c0eb9b \
@@ -67,7 +67,7 @@ do_install () {
 	oe_jarinstall ${JARFILENAME}
 
 	mkdir -p ${D}${sysconfdir}/ssl/certs/java
-	install -Dm0755 ${WORKDIR}/${BPN}.hook.in ${D}${sysconfdir}/ca-certificates/update.d/${BPN}-hook
+	install -Dm0755 ${UNPACKDIR}/${BPN}.hook.in ${D}${sysconfdir}/ca-certificates/update.d/${BPN}-hook
 	sed -e 's|@@datadir_java@@|${datadir_java}|' \
 	    -e 's|@@libdir_jvm@@|${libdir_jvm}|' \
 	    -e 's|@@JARFILENAME@@|${JARFILENAME}|' \

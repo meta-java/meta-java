@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Wed, 21 Oct 2026 18:48:28 +0100
+Subject: [PATCH] hotspot: adlc: do not emit #line directives
+
+adlc -g adds #line directives to the generated ad_<arch>*.cpp/.hpp files
+pointing back to the <arch>.ad sources, using the absolute path they were
+read from. These end up in the debug info and in the packaged debug
+sources, so they leak the build directory:
+
+  File /usr/src/debug/openjre-8/504/hotspot/linux_amd64_compiler2/
+  generated/adfiles/ad_x86_64.cpp in package openjre-8-src contains
+  reference to TMPDIR [buildpaths]
+
+Drop -g. Debugging then happens directly on the generated files, which
+live in the build directory and are covered by the usual prefix maps.
+
+Upstream-Status: Inappropriate [oe-specific]
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ hotspot/make/linux/makefiles/adlc.make | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/hotspot/make/linux/makefiles/adlc.make b/hotspot/make/linux/makefiles/adlc.make
+index 2e7446a6..aa9c8b64 100644
+--- a/hotspot/make/linux/makefiles/adlc.make
++++ b/hotspot/make/linux/makefiles/adlc.make
+@@ -164,12 +164,9 @@ ADLCFLAGS += $(SYSDEFS)
+ ADLCFLAGS += -q -T
+ 
+ # Normally, debugging is done directly on the ad_<arch>*.cpp files.
+-# But -g will put #line directives in those files pointing back to <arch>.ad.
+-# Some builds of gcc 3.2 have a bug that gets tickled by the extra #line directives
+-# so skip it for 3.2 and ealier.
+-ifneq "$(shell expr \( $(CC_VER_MAJOR) \> 3 \) \| \( \( $(CC_VER_MAJOR) = 3 \) \& \( $(CC_VER_MINOR) \>= 3 \) \))" "0"
+-ADLCFLAGS += -g
+-endif
++# -g would put #line directives in those files pointing back to <arch>.ad,
++# using the absolute build path. Don't use it, so that the generated sources
++# and the debug info do not reference the build directory.
+ 
+ ifdef LP64
+ ADLCFLAGS += -D_LP64

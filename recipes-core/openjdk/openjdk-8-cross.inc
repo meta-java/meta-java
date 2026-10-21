@@ -2,7 +2,7 @@ JDK_HOME = "${libdir_jvm}/openjdk-8"
 JRE_HOME = "${libdir_jvm}/openjre-8"
 
 DEPENDS = "\
-    openjdk-8-native zip-native ant-native libxslt \
+    openjdk-8-native zip-native unzip-native libxslt \
     libffi fontconfig freetype \
 "
 

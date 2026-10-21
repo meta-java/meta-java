@@ -1,6 +1,6 @@
 JDK_DIR = "openjdk-8-native"
 DEPENDS = "\
-    icedtea7-native ant-native \
+    openjdk-8-bin-native \
     libxslt-native attr-native \
     glib-2.0-native freetype-native fontconfig-native \
     zip-native unzip-native make-native \
@@ -21,7 +21,7 @@ EXTRA_OECONF:append = "\
     --with-jobs=${@openjdk_build_helper_get_parallel_make(d)} \
     \
     --with-tools-dir=${STAGING_DIR_NATIVE} \
-    --with-boot-jdk=${STAGING_LIBDIR_NATIVE}/jvm/icedtea7-native \
+    --with-boot-jdk=${STAGING_LIBDIR_NATIVE}/jvm/openjdk-8-bin \
     --with-extra-cflags='${CFLAGS}' \
     --with-extra-cxxflags='${CXXFLAGS}' \
     --with-extra-ldflags='${LDFLAGS}' \
@@ -30,7 +30,6 @@ EXTRA_OECONF:append = "\
     --with-stdc++lib=dynamic \
     ${@jdk_configure_options(d)} \
 "
-# --with-boot-jdk=${WORKDIR}/fake-jdk
 
 require openjdk-8-common.inc
 

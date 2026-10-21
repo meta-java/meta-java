@@ -1,4 +1,4 @@
-From b6e88ffb6c4a8d84da643fa9cb29c086f7c02584 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Jens Rehsack <rehsack@gmail.com>
 Date: Thu, 2 Jan 2020 13:55:29 +0100
 Subject: [PATCH] autoconf: remove shell variables from autoheader
@@ -6,16 +6,15 @@ Subject: [PATCH] autoconf: remove shell variables from autoheader
 Upstream-Status: Pending
 
 Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
-
 ---
  common/autoconf/basics.m4 | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/common/autoconf/basics.m4 b/common/autoconf/basics.m4
-index 8e06cd25..c220bba7 100644
+index cb6d3804..c424ca6f 100644
 --- a/common/autoconf/basics.m4
 +++ b/common/autoconf/basics.m4
-@@ -661,21 +661,21 @@ AC_DEFUN_ONCE([BASIC_SETUP_OUTPUT_DIR],
+@@ -664,21 +664,21 @@ AC_DEFUN_ONCE([BASIC_SETUP_OUTPUT_DIR],
    AC_SUBST(OUTPUT_ROOT, $OUTPUT_ROOT)
  
    # Most of the probed defines are put into config.h

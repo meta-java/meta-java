@@ -195,5 +195,9 @@ BUILD_CXXFLAGS:append = " ${GLOBAL_FLAGS}"
 TARGET_CFLAGS:append = " ${GLOBAL_FLAGS}"
 TARGET_CXXFLAGS:append = " ${GLOBAL_FLAGS}"
 
+# OpenJDK 8 does not build with C23. Force gnu11 through the autoconf
+# cache since parts of the HotSpot build do not use CFLAGS.
+CACHED_CONFIGUREVARS += "ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=-std=gnu11"
+
 # canon-prefix-map doesn't exist in gcc 12.x
 DEBUG_PREFIX_MAP:remove = "-fcanon-prefix-map"

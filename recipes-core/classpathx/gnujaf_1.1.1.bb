@@ -1,6 +1,6 @@
 DESCRIPTION = "Provides a mean to type data and locate components suitable for performing various kinds of action on it."
 AUTHOR = "GNU ClasspathX"
-LICENSE = "GPL-2.0-with-GCC-exception"
+LICENSE = "GPL-2.0-or-later WITH GCC-exception-2.0"
 LIC_FILES_CHKSUM = "file://COPYING;md5=a916467b91076e631dd8edb7424769c7"
 
 PR = "r1"

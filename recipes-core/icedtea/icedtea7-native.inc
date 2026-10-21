@@ -1,6 +1,6 @@
 SUMMARY = "Harness to build the source code from OpenJDK using Free Software build tools"
 HOMEPAGE = "http://icedtea.classpath.org"
-LICENSE  = "GPL-2.0-with-classpath-exception"
+LICENSE = "GPL-2.0-only WITH Classpath-exception-2.0"
 INC_PR = "r1"
 
 DEPENDS = "virtual/javac-native virtual/java-native classpath-native \

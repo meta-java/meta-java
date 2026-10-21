@@ -1,6 +1,6 @@
 SUMMARY = "Java runtime based upon the OpenJDK- and Icedtea Project"
 HOMEPAGE = "http://icedtea.classpath.org"
-LICENSE  = "GPL-2.0-with-classpath-exception"
+LICENSE = "GPL-2.0-only WITH Classpath-exception-2.0"
 PRIORITY = "optional"
 SECTION  = "libs"
 

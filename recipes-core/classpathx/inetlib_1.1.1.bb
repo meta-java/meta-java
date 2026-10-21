@@ -6,7 +6,7 @@ support applications. \
 "
 AUTHOR = "GNU Classpath"
 HOMEPAGE = "http://gnu.org/software/classpath/inetlib.html"
-LICENSE = "GPL-2.0-with-GCC-exception"
+LICENSE = "GPL-2.0-or-later WITH GCC-exception-2.0"
 LIC_FILES_CHKSUM = "file://COPYING;md5=0636e73ff0215e8d672dc4c32c317bb3"
 
 SRC_URI = "http://ftp.gnu.org/gnu/classpath/${BP}.tar.gz \

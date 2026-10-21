@@ -13,7 +13,6 @@ PRIVATE_LIBS = "\
     libjdwp.so libjli.so libjpeg.so libjsdt.so libjsig.so libjvm.so liblcms.so \
     libmanagement.so libmlib_image.so libnet.so libnio.so libnpt.so libsaproc.so \
     libsctp.so libsplashscreen.so libsunec.so libunpack.so libverify.so libzip.so \
-    libfreetype.so.6 \
 "
 
 PACKAGECONFIG ??= " \

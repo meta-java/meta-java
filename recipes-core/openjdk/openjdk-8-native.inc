@@ -1,4 +1,8 @@
 JDK_DIR = "openjdk-8-native"
+
+# Provides the build-time Java toolchain for the rest of the layer
+# (java-library.bbclass, ant, ...).
+PROVIDES = "virtual/java-native virtual/javac-native"
 DEPENDS = "\
     openjdk-8-bin-native \
     libxslt-native attr-native \
@@ -82,7 +86,8 @@ do_install() {
     cp -rp ${B}/images/j2sdk-image/* ${D}${libdir_jvm}/${JDK_DIR}
 
     mkdir -p ${D}${bindir}
-    for tool in keytool pack200 unpack200
+    # 'jar' is deliberately not linked, fastjar-native already provides it.
+    for tool in java javac javadoc javah javap keytool pack200 unpack200
     do
         ln -sf "../lib/jvm/${JDK_DIR}/bin/$tool" ${D}${bindir}/$tool
     done

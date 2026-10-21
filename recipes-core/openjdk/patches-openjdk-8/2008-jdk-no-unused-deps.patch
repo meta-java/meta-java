@@ -1,4 +1,4 @@
-From bc6450aaa4b7652ee034423f1d04cb439152eaf6 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Jens Rehsack <rehsack@gmail.com>
 Date: Thu, 2 Jan 2020 13:26:42 +0100
 Subject: [PATCH] jdk: no unused deps
@@ -6,7 +6,6 @@ Subject: [PATCH] jdk: no unused deps
 Upstream-Status: Pending
 
 Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
-
 ---
  jdk/make/CompileNativeLibraries.gmk           |  2 ++
  jdk/make/lib/Awt2dLibraries.gmk               | 30 ++++++++++++++-----
@@ -29,7 +28,7 @@ index c23b958b..2984302f 100644
  # Include the corresponding custom file, if present. 
  -include $(CUSTOM_MAKE_DIR)/CompileNativeLibraries.gmk
 diff --git a/jdk/make/lib/Awt2dLibraries.gmk b/jdk/make/lib/Awt2dLibraries.gmk
-index 7f42e09c..10232b61 100644
+index a6d41c46..0b73c2de 100644
 --- a/jdk/make/lib/Awt2dLibraries.gmk
 +++ b/jdk/make/lib/Awt2dLibraries.gmk
 @@ -232,6 +232,10 @@ ifeq ($(OPENJDK_TARGET_OS), aix)

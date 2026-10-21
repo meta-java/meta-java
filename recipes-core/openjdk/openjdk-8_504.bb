@@ -1,5 +1,4 @@
 INC_FILE_SUFFIX = ""
-INC_FILE_SUFFIX:aarch64 = "-aarch64"
 INC_FILE_SUFFIX:armv7a = "-aarch32"
 INC_FILE_SUFFIX:armv7ve = "-aarch32"
 require openjdk-8-release${INC_FILE_SUFFIX}.inc

@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Sun, 15 Mar 2026 20:14:19 +0000
+Subject: [PATCH] jdk: OGLContext: replace jio_snprintf with snprintf
+
+Upstream-Status: Pending
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ jdk/src/share/native/sun/java2d/opengl/OGLContext.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/jdk/src/share/native/sun/java2d/opengl/OGLContext.c b/jdk/src/share/native/sun/java2d/opengl/OGLContext.c
+index cac38957..105be6ab 100644
+--- a/jdk/src/share/native/sun/java2d/opengl/OGLContext.c
++++ b/jdk/src/share/native/sun/java2d/opengl/OGLContext.c
+@@ -23,6 +23,7 @@
+  * questions.
+  */
+ 
++#include <stdio.h>
+ #ifndef HEADLESS
+ 
+ #include <stdlib.h>
+@@ -1061,7 +1062,7 @@ JNIEXPORT jstring JNICALL Java_sun_java2d_opengl_OGLContext_getOGLIdString
+     pAdapterId = malloc(len);
+     if (pAdapterId != NULL) {
+ 
+-        jio_snprintf(pAdapterId, len, "%s %s (%s)", vendor, renderer, version);
++        snprintf(pAdapterId, len, "%s %s (%s)", vendor, renderer, version);
+ 
+         J2dTraceLn1(J2D_TRACE_VERBOSE, "  id=%s", pAdapterId);
+ 

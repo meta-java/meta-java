@@ -10,19 +10,8 @@ AUTOTOOLS_SCRIPT_PATH = "${S}/common/autoconf/"
 export AUTOCONF_DIR = "${AUTOTOOLS_SCRIPT_PATH}"
 FILESPATH =. "${FILE_DIRNAME}/patches-openjdk-8:"
 
-# for weird openjdk-common.inc
-S = "${UNPACKDIR}/${OPENJDK_HG_U}-${OPENJDK_CHANGESET}"
-
 SRC_URI = "\
     ${OPENJDK_URI} \
-    ${HOTSPOT_URI} \
-    ${CORBA_URI} \
-    ${JAXP_URI} \
-    ${JAXWS_URI} \
-    ${JDK_URI} \
-    ${LANGTOOLS_URI} \
-    ${NASHORN_URI} \
-    file://LICENSE \
     ${PATCHES_URI} \
 "
 
@@ -31,26 +20,11 @@ do_configure:prepend () {
     sed -i 's#\$TOPDIR#${S}#g' ${S}/common/autoconf/configure.ac
 }
 
-do_unpack_extract_submodules () {
-    cd "${S}"
-    # tar --transform
-    tar xjf ${UNPACKDIR}/${CORBA_FILE_LOCAL} --transform "s,-${CORBA_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${HOTSPOT_FILE_LOCAL} --transform "s,-${HOTSPOT_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${JAXP_FILE_LOCAL} --transform "s,-${JAXP_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${JAXWS_FILE_LOCAL} --transform "s,-${JAXWS_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${JDK_FILE_LOCAL} --transform "s,-${JDK_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${LANGTOOLS_FILE_LOCAL} --transform "s,-${LANGTOOLS_CHANGESET},,g"
-    tar xjf ${UNPACKDIR}/${NASHORN_FILE_LOCAL} --transform "s,-${NASHORN_CHANGESET},,g"
-}
-
 do_patch:prepend() {
-    # use do_patch:prepend syntax and not pre/postfuncs to
-    # call do_unpack_extract_submodules
+    # use do_patch:prepend syntax and not pre/postfuncs
     # *) the archiver.bbclass modifies WORKDIR, S, B,...
     #    and those modifications are lost otherwise,
     #    which leads to build failures in do_unpack_and_patch -> do_patch
-    func = 'do_unpack_extract_submodules'
-    bb.build.exec_func(func, d)
 
     # delete X11 wrappers if x11 is not part of PACKAGECONFIG
     if bb.utils.contains('PACKAGECONFIG', 'x11', False, True, d):
@@ -168,18 +142,16 @@ def jdk_configure_options(d):
     options = package_config_option_cleanup(d)
     return options[3]
 
-#do_unpack[postfuncs] += "do_unpack_extract_submodules"
-#do_unpack[postfuncs] += "${@bb.utils.contains('PACKAGECONFIG', 'x11', '', 'do_unpack_delete_X11_wrappers', d)}"
-
 export DEBUG_BINARIES = "true"
 
 ALTERNATIVE_PRIORITY = "50"
 
 OPENJDK_UPDATE_VERSION = "${PV}"
-OPENJDK_BUILD_NUMBER = "ga"
 EXTRA_OECONF:append = "\
         --with-build-number=${OPENJDK_BUILD_NUMBER} \
         --with-update-version=${OPENJDK_UPDATE_VERSION} \
+        --with-milestone=fcs \
+        --with-native-debug-symbols=internal \
 "
 
 # Since v6, GCC sets the default C++ standard to C++14 and introduces

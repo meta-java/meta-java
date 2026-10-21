@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Sun, 15 Mar 2026 16:55:26 +0000
+Subject: [PATCH] jdk: FileChannelImpl: enable _GNU_SOURCE for
+ posix_fadvise64()
+
+Upstream-Status: Pending
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ jdk/src/solaris/native/sun/nio/ch/FileChannelImpl.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/jdk/src/solaris/native/sun/nio/ch/FileChannelImpl.c b/jdk/src/solaris/native/sun/nio/ch/FileChannelImpl.c
+index dc34e1a9..e03c7b66 100644
+--- a/jdk/src/solaris/native/sun/nio/ch/FileChannelImpl.c
++++ b/jdk/src/solaris/native/sun/nio/ch/FileChannelImpl.c
+@@ -23,6 +23,10 @@
+  * questions.
+  */
+ 
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE
++#endif
++
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <fcntl.h>

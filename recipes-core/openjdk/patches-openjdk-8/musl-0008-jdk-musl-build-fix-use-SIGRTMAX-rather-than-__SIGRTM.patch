@@ -1,7 +1,7 @@
-From ec37e9e5663611e49c7c976d34450ea6b90d0f24 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@jci.com>
 Date: Fri, 2 Mar 2018 13:37:20 +0000
-Subject: [PATCH 8/9] jdk: musl build fix (use SIGRTMAX rather than __SIGRTMAX)
+Subject: [PATCH] jdk: musl build fix (use SIGRTMAX rather than __SIGRTMAX)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -31,10 +31,10 @@ Signed-off-by: André Draszik <andre.draszik@jci.com>
  2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/jdk/src/solaris/native/java/net/linux_close.c b/jdk/src/solaris/native/java/net/linux_close.c
-index 85fba135..e635dafd 100644
+index 763c13ff..3f543472 100644
 --- a/jdk/src/solaris/native/java/net/linux_close.c
 +++ b/jdk/src/solaris/native/java/net/linux_close.c
-@@ -56,7 +56,7 @@ typedef struct {
+@@ -59,7 +59,7 @@ typedef struct {
  /*
   * Signal to unblock thread
   */
@@ -42,8 +42,8 @@ index 85fba135..e635dafd 100644
 +static int sigWakeup;
  
  /*
-  * The fd table and the number of file descriptors
-@@ -95,6 +95,7 @@ static void __attribute((constructor)) init() {
+  * fdTable holds one entry per file descriptor, up to a certain
+@@ -148,6 +148,7 @@ static void __attribute((constructor)) init() {
      /*
       * Setup the signal handler
       */
@@ -64,6 +64,3 @@ index 204f0441..f5483bbd 100644
  #elif __solaris__
    #include <thread.h>
    #include <signal.h>
--- 
-2.16.2
-

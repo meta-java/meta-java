@@ -50,6 +50,7 @@ SRC_URI:append = "\
     file://jvm.cfg \
     file://0011-autoconf-fix-CC-with-arguments-detection.patch \
     file://0012-autoconf-NativeCompilation-remove-sysroot.patch \
+    file://1016-hotspot-adlc-do-not-emit-line-directives.patch \
 "
 
 EXTRA_OECONF:append = "\

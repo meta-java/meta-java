@@ -66,6 +66,7 @@ EXTRA_OECONF:append = "\
     --with-extra-cflags='${CFLAGS}' \
     --with-extra-cxxflags='${CXXFLAGS}' \
     --with-extra-ldflags='${LDFLAGS}' \
+    --with-extra-asflags='${DEBUG_PREFIX_MAP}' \
     --with-freetype-include=${STAGING_INCDIR}/freetype2 \
     --with-freetype-lib=${STAGING_LIBDIR} \
     \

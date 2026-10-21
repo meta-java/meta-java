@@ -1,4 +1,4 @@
-From 095da0fd8597f0ed8d95d226300e8d6661ac2383 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Jens Rehsack <rehsack@gmail.com>
 Date: Thu, 2 Jan 2020 13:25:12 +0100
 Subject: [PATCH] jdk: no genx11 in headless
@@ -6,7 +6,6 @@ Subject: [PATCH] jdk: no genx11 in headless
 Upstream-Status: Pending
 
 Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
-
 ---
  jdk/make/GenerateSources.gmk | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)

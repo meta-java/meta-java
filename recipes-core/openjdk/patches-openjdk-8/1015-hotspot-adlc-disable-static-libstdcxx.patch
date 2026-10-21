@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Sun, 15 Mar 2026 15:58:03 +0000
+Subject: [PATCH] hotspot: adlc: do not use -static-libstdc++
+
+Upstream-Status: Pending
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ hotspot/make/linux/makefiles/gcc.make | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/hotspot/make/linux/makefiles/gcc.make b/hotspot/make/linux/makefiles/gcc.make
+index 5600036d..6af7e0cd 100644
+--- a/hotspot/make/linux/makefiles/gcc.make
++++ b/hotspot/make/linux/makefiles/gcc.make
+@@ -290,8 +290,6 @@ endif
+ 
+ # statically link libstdc++.so, work with gcc but ignored by g++
+ STATIC_STDCXX = -Wl,-Bstatic -lstdc++ -Wl,-Bdynamic
+-# While the VM needs the above line, adlc needs a separate setting:
+-ADLC_STATIC_STDCXX = -static-libstdc++
+ 
+ ifeq ($(USE_CLANG),)
+   # statically link libgcc and/or libgcc_s, libgcc does not exist before gcc-3.x.

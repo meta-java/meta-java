@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Sun, 15 Mar 2026 10:40:45 +0000
+Subject: [PATCH] hotspot: add -lgcc to Linux GCC linker flags
+
+Fix unresolved __cpu_indicator_init / __cpu_model symbols when linking
+HotSpot with newer GCC toolchains by adding -lgcc to the Linux GCC
+linker flags used by HotSpot.
+
+Upstream-Status: Pending
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ hotspot/make/linux/makefiles/gcc.make | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/hotspot/make/linux/makefiles/gcc.make b/hotspot/make/linux/makefiles/gcc.make
+index b683f6ea..5600036d 100644
+--- a/hotspot/make/linux/makefiles/gcc.make
++++ b/hotspot/make/linux/makefiles/gcc.make
+@@ -322,6 +322,9 @@ endif
+ 
+ LFLAGS += $(LDFLAGS_HASH_STYLE)
+ 
++# Ensure libgcc is linked in HotSpot Linux GCC link steps (needed for __cpu_* symbols)
++LFLAGS += -lgcc
++
+ LDFLAGS_NO_EXEC_STACK="-Wl,-z,noexecstack"
+ 
+ # Use $(MAPFLAG:FILENAME=real_file_name) to specify a map file.

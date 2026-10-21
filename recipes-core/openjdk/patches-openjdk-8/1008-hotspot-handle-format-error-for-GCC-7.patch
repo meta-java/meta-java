@@ -1,4 +1,4 @@
-From bb394ba055197ef7c7e27b436dd92f5a86305019 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Andreas Obergschwandtner <andreas.obergschwandtner@skidata.com>
 Date: Fri, 21 Sep 2018 10:44:06 +0200
 Subject: [PATCH] hotspot: handle format error for GCC >= 7
@@ -7,13 +7,12 @@ Upstream-Status: Pending
 
 Signed-off-by: Andreas Obergschwandtner <andreas.obergschwandtner@skidata.com>
 Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
-
 ---
  hotspot/src/share/vm/adlc/output_c.cpp | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/hotspot/src/share/vm/adlc/output_c.cpp b/hotspot/src/share/vm/adlc/output_c.cpp
-index 19916904..889b785c 100644
+index b85123b4..630052f2 100644
 --- a/hotspot/src/share/vm/adlc/output_c.cpp
 +++ b/hotspot/src/share/vm/adlc/output_c.cpp
 @@ -419,9 +419,11 @@ static int pipeline_res_mask_initializer(

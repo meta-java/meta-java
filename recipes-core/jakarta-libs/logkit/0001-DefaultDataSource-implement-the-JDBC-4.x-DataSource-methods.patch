@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Thu, 22 Oct 2026 17:06:51 +0100
+Subject: [PATCH] DefaultDataSource: implement the JDBC 4.x DataSource methods
+
+javax.sql.DataSource gained isWrapperFor() and unwrap() in Java 6 and
+getParentLogger() in Java 7, so logkit fails to build with a current JDK:
+
+  DefaultDataSource.java:69: error: DefaultDataSource is not abstract and
+  does not override abstract method getParentLogger() in CommonDataSource
+
+Implement them as not supported, which is what the JDBC specification
+expects from a DataSource that does not wrap anything.
+
+Upstream-Status: Inactive-Upstream [lastrelease: 2005]
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ .../log/output/db/DefaultDataSource.java      | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/src/java/org/apache/log/output/db/DefaultDataSource.java b/src/java/org/apache/log/output/db/DefaultDataSource.java
+index 49157f7..53fc37e 100644
+--- a/src/java/org/apache/log/output/db/DefaultDataSource.java
++++ b/src/java/org/apache/log/output/db/DefaultDataSource.java
+@@ -149,4 +149,24 @@ public class DefaultDataSource
+     {
+         m_logWriter = logWriter;
+     }
++
++    // JDBC 4.0 (Java 6) and 4.1 (Java 7) additions, not supported.
++
++    public boolean isWrapperFor( final Class iface )
++        throws SQLException
++    {
++        return false;
++    }
++
++    public Object unwrap( final Class iface )
++        throws SQLException
++    {
++        throw new SQLException( "Not a wrapper for " + iface.getName() );
++    }
++
++    public java.util.logging.Logger getParentLogger()
++        throws java.sql.SQLFeatureNotSupportedException
++    {
++        throw new java.sql.SQLFeatureNotSupportedException();
++    }
+ }

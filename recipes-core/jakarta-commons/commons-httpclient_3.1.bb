@@ -7,6 +7,9 @@ DESCRIPTION = "Efficient, up-to-date, and feature-rich package implementing the 
 
 SRC_URI = "http://archive.apache.org/dist/httpcomponents/commons-httpclient/source/${BP}-src.tar.gz"
 
+# ISO-8859-1 encoded sources
+JAVAC_OPTIONS = "-encoding ISO-8859-1"
+
 # The tarball does not unpack into ${BP}-src as jakarta-commons.inc expects.
 S = "${UNPACKDIR}/${BP}"
 

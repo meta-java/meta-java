@@ -18,7 +18,7 @@ do_compile() {
 
   oe_makeclasspath cp -s commons-collections3 commons-logging commons-lang commons-beanutils log4j-1.2 xalan2
 
-  javac -sourcepath src/java -cp $cp -d build \
+  javac -encoding ISO-8859-1 -sourcepath src/java -cp $cp -d build \
     `find src/java -name \*.java`
 
   (cd src/java && find . -name "*.properties" -exec cp {} ../../build/{} \;)

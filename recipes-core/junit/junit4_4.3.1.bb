@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/CPL-1.0;md5=5295cd12fc5acc87bf1
 AUTHOR = "junit.org"
 HOMEPAGE = "http://www.junit.org"
 
-SRC_URI = "http://downloads.sourceforge.net/junit/junit-${PV}-src.jar"
+SRC_URI = "http://downloads.sourceforge.net/junit/junit-${PV}-src.jar;subdir=${BPN}"
 
 S = "${UNPACKDIR}/${BPN}"
 

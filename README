@@ -1,99 +1,130 @@
 OpenEmbedded/Yocto Project layer for Java support
 =================================================
 
-This layer provides support for Java for use with OpenEmbedded and/or
-Yocto Project build systems.
+This layer provides Java support for OpenEmbedded and Yocto Project
+build systems.
 
 This layer depends on:
 
-URI: git://git.openembedded.org/openembedded-core
+URI: https://git.openembedded.org/openembedded-core
 branch: master
 revision: HEAD
 
-URI: git://git.openembedded.org/meta-openembedded
+URI: https://git.openembedded.org/meta-openembedded
 sub-layer: meta-oe
 branch: master
 revision: HEAD
 
-Furthermoe for oeqa runtime testing this layer depends on:
-
-URI: git://git.yoctoproject.org/poky
-sub-layer: meta-poky
-branch: master
-revision: HEAD
-
-For use with a specific Yocto Project release please refer to the corresponding
+For use with a specific Yocto Project release, refer to the corresponding
 git branches.
 
-Guides on how to contribute to meta-java are described in CONTRIBUTING.md.
+Contribution guidelines are described in CONTRIBUTING.md.
 
-Testing
--------
-
-The meta-java layer may be tested using oeqa's runtime image tests. The easiest
-way is to add the following configuration to your local.conf:
-
-SANITY_TESTED_DISTROS = ""
-INHERIT += "testimage"
-TESTIMAGE_AUTO = "1"
-
-Then you should be able to use the open{jre,jdk}-{7,8}-test-image recipes.
-Furthermore you could also include the tests provided in lib/oeqa/runtime/cases
-into your test image. More information on image testing is available at:
-
-	https://wiki.yoctoproject.org/wiki/Image_tests
-
-Known Limitations/Bugs
+How OpenJDK 8 is built
 ----------------------
 
- + OpenJDK-7 doesn't support musl based images
- + Both, OpenJDK-7 and 8 doesn't support mips and mips64 machines
- + Further limitations are shown in the OpenJDK version/libc/target architecture
-   support matrix below:
-   +--------+-----------------+-----------------+-----------------+
-   |        | OpenJDK-7/glibc | OpenJDK-8/glibc | OpenJDK-8/musl  |
-   +--------+-----------------+-----------------+-----------------+
-   | arm    |       O K       |    int. mode    |    int. mode    |
-   +--------+-----------------+-----------------+-----------------+
-   | armv7  |       O K       |       O K       |       O K       |
-   +--------+-----------------+-----------------+-----------------+
-   | arm64  |    int. mode    |       O K       |       O K       |
-   +--------+-----------------+-----------------+-----------------+
-   | x86    |    int. mode    |       O K       |  build failure  |
-   +--------+-----------------+-----------------+-----------------+
-   | x86-64 |    int. mode    |       O K       |       O K       |
-   +--------+-----------------+-----------------+-----------------+
-   | ppc    |    int. mode    |  build failure  |  build failure  |
-   +--------+-----------------+-----------------+-----------------+
+OpenJDK 8 is built in three stages:
 
-If you encounter any other problems or bugs please report them to our mailing
-list at yocto-patches@lists.yoctoproject.org.
+ 1. openjdk-8-bin-native: prebuilt Eclipse Temurin JDK 8 used to
+    bootstrap the native JDK.
+ 2. openjdk-8-native: JDK built from source and used as the build-time
+    Java toolchain.
+ 3. openjdk-8 / openjre-8: JDK and JRE built from source for the target.
+
+Sources are fetched from https://github.com/openjdk/jdk8u and, for
+ARMv7, from https://github.com/openjdk/aarch32-port-jdk8u.
+
+The bootstrap requires an x86_64, aarch64 or ppc64le build host.
+
+The legacy GNU Classpath bootstrap is no longer required. No additional
+PREFERRED_PROVIDER settings are needed.
 
 Usage instructions
 ------------------
 
-You should define at least the following variables in a distro include file or local.conf
+Add meta-oe and meta-java to conf/bblayers.conf:
 
-# Possible provider: cacao-initial-native and jamvm-initial-native
-PREFERRED_PROVIDER_virtual/java-initial-native = "cacao-initial-native"
+    BBLAYERS ?= " \
+      ...
+      path_to_source/meta-openembedded/meta-oe \
+      path_to_source/meta-java \
+      "
 
-# Possible provider: cacao-native and jamvm-native
-PREFERRED_PROVIDER_virtual/java-native = "jamvm-native"
+Add openjdk-8 (JDK) or openjre-8 (JRE) to your image:
 
-# Optional since there is only one provider for now
-PREFERRED_PROVIDER_virtual/javac-native = "ecj-bootstrap-native"
+    IMAGE_INSTALL:append = " openjre-8"
 
-Simply rely on openjdk-7-jre, openjdk-7, openjdk-8 or openjre-8.
+To reduce the source download size, enable shallow Git fetching:
 
-For conf/bblayers.conf you have to add
+    BB_GIT_SHALLOW = "1"
 
-BBLAYERS ?= " \
-   ...
-  path_to_source/meta-openembedded/meta-oe \
-  path_to_source/sources/meta-java \
-  "
+Build setup
+-----------
+
+A bitbake-setup configuration for master is provided in
+contrib/bitbake-setup/meta-java-master.conf.json.
+
+    $ bitbake-setup init /path/to/meta-java/contrib/bitbake-setup/meta-java-master.conf.json \
+          meta-java machine/qemux86-64
+    $ . bitbake-builds/<setup-directory>/build/init-build-env
+    $ bitbake openjdk-8 openjre-8
+
+To use a local meta-java checkout:
+
+    $ bitbake-setup init -L meta-java /path/to/meta-java \
+          /path/to/meta-java/contrib/bitbake-setup/meta-java-master.conf.json \
+          meta-java machine/qemux86-64
+
+Testing
+-------
+
+The layer provides OEQA runtime tests in lib/oeqa/runtime/cases and
+the openjdk-8-test-image and openjre-8-test-image recipes.
+
+The meta-java-testing configuration enables root login over SSH,
+as required by the runtime tests. This configuration is intended
+for testing only.
+
+Add to local.conf:
+
+    IMAGE_CLASSES += "testimage"
+
+Build the test image and run the tests:
+
+    $ bitbake openjdk-8-test-image
+    $ bitbake openjdk-8-test-image -c testimage
+
+When KVM or TAP devices are unavailable, use slirp networking:
+
+    TEST_RUNQEMUPARAMS = "slirp nographic"
+    QEMU_USE_KVM = ""
+
+For more information, see:
+
+    https://docs.yoctoproject.org/test-manual/runtime-testing.html
 
 Build host dependencies
 -----------------------
- - gcc >= v6
- - libstdc++ static
+
+Only the packages required by OpenEmbedded-Core are needed.
+A host JDK and static libstdc++ are no longer required.
+
+Status
+------
+
+Builds have been verified on:
+
+ - Debian 13 (GCC 14) and Fedora 43 (GCC 15) x86_64 build hosts
+   for openjdk-8-native.
+ - qemux86-64 with glibc for openjdk-8 and openjre-8.
+
+Other build hosts, target configurations and runtime tests have not yet been verified.
+
+Known limitations:
+
+ - OpenJDK 7 and the legacy GNU Classpath recipes are unmaintained
+   and do not build with current toolchains.
+ - mips, mips64, riscv and ppc targets are not supported by the
+   OpenJDK 8 recipes.
+
+Please report problems to yocto-patches@lists.yoctoproject.org.

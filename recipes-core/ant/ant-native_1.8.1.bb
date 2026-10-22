@@ -35,7 +35,7 @@ addtask deletecruft before do_patch after do_deletebinaries
 do_compile() {
   mkdir -p build
 
-  oe_makeclasspath cp -s jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
+  oe_makeclasspath cp -s jsch bsf xalan2 serializer xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
   cp=build:$cp
 
   find src/main -name "*.java" > java_files
@@ -54,7 +54,7 @@ do_compile() {
 
   # Reference the jars relative to the wrapper (see files/ant) instead of
   # hardcoding this recipe's sysroot.
-  oe_makeclasspath cp -s jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
+  oe_makeclasspath cp -s jsch bsf xalan2 serializer xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
   cp=$(echo $cp | sed -e "s|${STAGING_DATADIR_JAVA_NATIVE}|\$JAVA_DIR|g")
   sed -i -e"s|@JAR_FILE@|$cp|" ${UNPACKDIR}/ant
 }

@@ -17,7 +17,6 @@ SRC_URI = "\
 	git://github.com/codehaus/${SRCNAME_jaxen};name=jaxen;branch=master;protocol=https;destsuffix=git \
 	file://04_remove_sun_import.patch \
 "
-SRC_URI[archive.md5sum] = "9f3a2ae827a9f6826fe76e4b7b0c22b3"
 SRC_URI[archive.sha256sum] = "39985c2debb8044005fd07b09cb06f10e75652b3c048c9b4431434215332bc85"
 
 S = "${UNPACKDIR}/XOM"

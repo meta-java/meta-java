@@ -23,8 +23,7 @@ if [ -n "${JVM_LIBDIR:-}" ] ; then
     jvm_libdir="${JVM_LIBDIR}"
 fi
 
-for JAVA in icedtea7-native/bin/java \
-            openjdk-8-native/bin/java openjdk-8/bin/java openjre-8/bin/java \
+for JAVA in openjdk-8-native/bin/java openjdk-8/bin/java openjre-8/bin/java \
          ; do
     if [ -x "${jvm_libdir}/${JAVA}" ] ; then
         JAVA="${jvm_libdir}/${JAVA}"

@@ -24,13 +24,6 @@ S = "${UNPACKDIR}/dbus-java-${PV}"
 
 inherit java-library
 
-include recipes-core/classpath/classpath-features-check.inc
-
-# jamvm-native unfortunately contains non-generificed java/lang/reflect classes
-# which are accessed in this package. Work around this by setting the bootclasspath
-# explicitly.
-#JCFLAGS = "-bootclasspath ${STAGING_DATADIR}/classpath/glibj.zip"
-
 do_compile () {
   oe_runmake \
 	JCFLAGS="-source 1.5 ${JCFLAGS}" \

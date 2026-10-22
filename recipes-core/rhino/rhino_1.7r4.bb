@@ -2,8 +2,6 @@ SUMMARY = "Lexical analyzer generator for Java"
 LICENSE = "MPL-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=8e2372bdbf22c99279ae4599a13cc458"
 
-DEPENDS:class-native += "classpath-native"
-
 BBCLASSEXTEND = "native"
 
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
@@ -26,11 +24,7 @@ RDEPENDS:${PN}:class-native = ""
 do_compile() {
 	mkdir -p build
 
-	# Compatibility fix for jamvm which has non-genericised
-	# java.lang classes. :(
-	bcp_arg="-bootclasspath ${STAGING_DATADIR_NATIVE}/classpath/glibj.zip"
-
-	javac $bcp_arg -source 1.6 -sourcepath src -d build `find src -name "*.java"`
+	javac -source 1.6 -sourcepath src -d build `find src -name "*.java"`
 
 	mkdir -p build/org/mozilla/javascript/resources
 	cp src/org/mozilla/javascript/resources/*.properties build/org/mozilla/javascript/resources

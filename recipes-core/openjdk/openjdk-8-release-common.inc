@@ -67,10 +67,6 @@ PATCHES_URI:append:libc-musl:armv7a = " file://1202-hotspot-aarch32-remaining-mu
 PATCHES_URI:append:libc-musl:armv7ve = " file://1202-hotspot-aarch32-remaining-musl-fixes.patch"
 PATCHES_URI:append:libc-musl:aarch64 = " file://1402-hotspot-aarch64-remaining-musl-fixes.patch"
 
-# Name of the directory containing the compiled output
-BUILD_DIR = "openjdk.build"
-BUILD_DIR_ECJ = "openjdk.build-ecj"
-
 # Force arm mode for now
 ARM_INSTRUCTION_SET:armv4t = "ARM"
 

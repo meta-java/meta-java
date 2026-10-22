@@ -36,8 +36,8 @@ ARMv7, from https://github.com/openjdk/aarch32-port-jdk8u.
 
 The bootstrap requires an x86_64, aarch64 or ppc64le build host.
 
-The legacy GNU Classpath bootstrap is no longer required. No additional
-PREFERRED_PROVIDER settings are needed.
+The legacy GNU Classpath bootstrap and OpenJDK 7 have been removed. No
+additional PREFERRED_PROVIDER settings are needed.
 
 Usage instructions
 ------------------
@@ -122,8 +122,6 @@ Other build hosts, target configurations and runtime tests have not yet been ver
 
 Known limitations:
 
- - OpenJDK 7 and the legacy GNU Classpath recipes are unmaintained
-   and do not build with current toolchains.
  - mips, mips64, riscv and ppc targets are not supported by the
    OpenJDK 8 recipes.
 

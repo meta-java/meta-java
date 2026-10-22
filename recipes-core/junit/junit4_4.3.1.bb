@@ -15,7 +15,7 @@ DEPENDS = "fastjar-native"
 do_compile() {
   mkdir -p build
 
-  javac -source 5.0 -sourcepath . -d build `find . -name "*.java"`
+  javac -source 1.5 -sourcepath . -d build `find . -name "*.java"`
 
   fastjar -C build -c -f ${JARFILENAME} .
 }

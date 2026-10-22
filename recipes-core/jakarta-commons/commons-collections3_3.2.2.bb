@@ -5,7 +5,9 @@ PR = "${INC_PR}.1"
 
 DESCRIPTION = "A set of abstract data type interfaces and implementations that offer a wealth of useful functionality and a solid foundation for extending that functionality"
 
-SRC_URI = "https://archive.apache.org/dist/commons/collections/source/commons-collections-${PV}-src.tar.gz"
+SRC_URI = "https://archive.apache.org/dist/commons/collections/source/commons-collections-${PV}-src.tar.gz \
+           file://java8-compatibility.patch \
+"
 
 S = "${UNPACKDIR}/commons-collections-${PV}-src"
 

@@ -13,8 +13,9 @@ S = "${UNPACKDIR}/${PN}_1_1_3_4c"
 
 JAR = "${PN}-${PV}.jar"
 
+# The original site is gone, use the copy archived by the Internet Archive.
 SRC_URI = "\
-    http://www.extreme.indiana.edu/xmlpull-website/v1/download/xmlpull_1_1_3_4c_src.tgz \
+    https://web.archive.org/web/2015id_/http://www.xmlpull.org/v1/download/xmlpull_1_1_3_4c_src.tgz \
     "
 
 do_compile() {

@@ -111,13 +111,18 @@ A host JDK and static libstdc++ are no longer required.
 Status
 ------
 
-Builds have been verified on:
+Builds have been verified on master (oe-core "garburn" series, GCC 16
+target toolchain), without QA warnings:
 
- - Debian 13 (GCC 14) and Fedora 43 (GCC 15) x86_64 build hosts
-   for openjdk-8-native.
- - qemux86-64 with glibc for openjdk-8 and openjre-8.
-
-Other build hosts, target configurations and runtime tests have not yet been verified.
+ - openjdk-8-native: built from source on x86_64 Debian 12 (GCC 12),
+   Ubuntu 24.04 (GCC 13) and Debian 13 (GCC 14) build hosts, and on
+   Fedora 43 (GCC 15) before the move to the garburn layer format.
+ - openjdk-8 and openjre-8: qemux86-64 (glibc and musl), qemuarm64 and
+   qemuarm (aarch32 port).
+ - nativesdk-openjdk-8: builds for an x86_64 SDK host.
+ - Runtime tests: openjdk-8-test-image on qemux86-64, all java and javac
+   tests pass in interpreted and JIT compiled mode.
+ - Other recipes: all build with openjdk-8-native.
 
 Known limitations:
 

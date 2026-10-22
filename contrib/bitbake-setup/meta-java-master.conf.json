@@ -63,13 +63,6 @@
                     {
                         "name": "meta-java",
                         "description": ""
-                    },
-                    {
-                        "name": "meta-java-testing",
-                        "description": ", root login enabled for the openjdk-8/openjre-8 testimage runtime tests",
-                        "oe-fragments": [
-                            "core/yocto/root-login-with-empty-password"
-                        ]
                     }
                 ]
             }

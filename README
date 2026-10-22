@@ -81,9 +81,8 @@ Testing
 The layer provides OEQA runtime tests in lib/oeqa/runtime/cases and
 the openjdk-8-test-image and openjre-8-test-image recipes.
 
-The meta-java-testing configuration enables root login over SSH,
-as required by the runtime tests. This configuration is intended
-for testing only.
+The test images allow passwordless root login over SSH, as required
+by the runtime tests. They are intended for testing only.
 
 Add to local.conf:
 

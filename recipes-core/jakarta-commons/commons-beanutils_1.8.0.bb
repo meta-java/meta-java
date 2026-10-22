@@ -4,7 +4,7 @@ PR = "${INC_PR}.1"
 
 DESCRIPTION = "Static utility methods useful in manipulating Java classes that conform to the JavaBeans Specification"
 
-SRC_URI = "http://www.apache.org/dist/commons/beanutils/source/${BP}-src.tar.gz"
+SRC_URI = "https://archive.apache.org/dist/commons/beanutils/source/${BP}-src.tar.gz"
 
 DEPENDS += "commons-collections3 commons-logging"
 RDEPENDS:${PN} = "libcommons-collections3-java libcommons-logging-java"

@@ -1,0 +1,23 @@
+Include sys/sysmacros.h for major() and minor()
+
+glibc 2.28 no longer includes sys/sysmacros.h from sys/types.h, and with
+GCC 14 implicit function declarations are errors:
+
+  src/SerialImp.c:5461:23: error: implicit declaration of function
+  'major' [-Wimplicit-function-declaration]
+
+Upstream-Status: Inactive-Upstream [lastrelease: 2009]
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+--- a/src/SerialImp.c
++++ b/src/SerialImp.c
+@@ -75,6 +75,9 @@
+ #include <sys/stat.h>
+ #ifndef WIN32
+ #include <unistd.h>
++#ifdef __linux__
++#include <sys/sysmacros.h>
++#endif
+ #include <sys/ioctl.h>
+ #include <sys/param.h>
+ #include <sys/utsname.h>

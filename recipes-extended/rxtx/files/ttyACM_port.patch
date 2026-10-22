@@ -1,7 +1,7 @@
 Description: Allows for the enumeration of many additional ports, including ttyACM for Arduino Unos
 Author: Scott Howard <showard314@gmail.com>
 
-Upstream-Status
+Upstream-Status: Pending
 
 Index: rxtx/src/gnu/io/RXTXCommDriver.java
 ===================================================================

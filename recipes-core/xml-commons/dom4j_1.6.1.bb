@@ -9,7 +9,7 @@ DEPENDS = "fastjar-native virtual/javac-native \
            xerces-j xalan-j xpp2 xpp3 jaxen"
 
 SRC_URI = "\
-        ${SOURCEFORGE_MIRROR}/dom4j/${P}.tar.gz;name=archive \
+        https://github.com/dom4j/dom4j/releases/download/dom4j_1_6_1/${P}.tar.gz;name=archive \
         http://archive.apache.org/dist/ws/jaxme/source/ws-jaxme-0.5.2-src.tar.gz;name=jaxme \
         file://debian.patch \
 "

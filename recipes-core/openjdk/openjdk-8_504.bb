@@ -1,6 +1,8 @@
 INC_FILE_SUFFIX = ""
 INC_FILE_SUFFIX:armv7a = "-aarch32"
 INC_FILE_SUFFIX:armv7ve = "-aarch32"
+# The SDK host is never ARMv7, so always use mainline jdk8u.
+INC_FILE_SUFFIX:class-nativesdk = ""
 require openjdk-8-release${INC_FILE_SUFFIX}.inc
 require openjdk-8-cross.inc
 
@@ -12,6 +14,18 @@ do_install() {
     install -m644 ${UNPACKDIR}/jvm.cfg  ${D}${JDK_HOME}/jre/lib/${JDK_ARCH}/
     find ${D}${JDK_HOME} -name "*.debuginfo" -exec rm {} \;
 }
+
+do_install:append:class-nativesdk() {
+    mkdir -p ${D}${SDKPATHNATIVE}/environment-setup.d
+    echo 'export JAVA_HOME="$OECORE_NATIVE_SYSROOT${@d.getVar('JDK_HOME').replace(d.getVar('SDKPATHNATIVE'), '', 1)}"' \
+        > ${D}${SDKPATHNATIVE}/environment-setup.d/openjdk-8.sh
+}
+
+FILES:${PN}:append:class-nativesdk = " ${SDKPATHNATIVE}/environment-setup.d"
+
+# Build headless and use the bundled giflib since nativesdk
+# variants of giflib and cups are unavailable.
+PACKAGECONFIG:class-nativesdk = "repack jpeg png zlib"
 
 PACKAGES:append = " \
     ${PN}-demo \
@@ -61,3 +75,5 @@ ALTERNATIVE_TARGET[javac] = "${JDK_HOME}/bin/javac"
 
 ALTERNATIVE_LINK_NAME[keytool] = "${bindir}/keytool"
 ALTERNATIVE_TARGET[keytool] = "${JDK_HOME}/bin/keytool"
+
+BBCLASSEXTEND = "nativesdk"

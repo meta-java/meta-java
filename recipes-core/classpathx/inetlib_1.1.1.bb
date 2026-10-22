@@ -21,6 +21,9 @@ inherit java-library autotools
 JPN = "libgnuinet-java"
 
 export JAVAC = "javac"
+# The Makefile compiles one file at a time; unlike ecj, javac then needs to be
+# told where to find the sources of the other classes.
+export JAVACFLAGS = "-sourcepath ${S}/source"
 
 export JAVA = "java"
 

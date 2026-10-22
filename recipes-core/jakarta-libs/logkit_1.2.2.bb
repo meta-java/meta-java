@@ -4,7 +4,9 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=f1a1c8e1996e51c4dbc73e592a2ecf05"
 PR = "r1"
 
-SRC_URI = "http://archive.apache.org/dist/avalon/logkit/source/${BP}-src.tar.gz"
+SRC_URI = "http://archive.apache.org/dist/avalon/logkit/source/${BP}-src.tar.gz \
+           file://0001-DefaultDataSource-implement-the-JDBC-4.x-DataSource-methods.patch \
+"
 
 inherit java-library
 

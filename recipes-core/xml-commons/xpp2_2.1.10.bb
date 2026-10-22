@@ -22,7 +22,8 @@ do_compile() {
 
     findpath="$(echo "$sourcepath" | tr : " ")"
 
-    javac -sourcepath $sourcepath -d build-oe `find $findpath -name "*.java"`
+    # Predates Java 5, uses "enum" as an identifier
+    javac -source 1.4 -sourcepath $sourcepath -d build-oe `find $findpath -name "*.java"`
 
     mkdir -p build-oe/META-INF/services
     cp src/java/drivers/jaxp11/META-INF/services/javax.xml.parsers.SAXParserFactory build-oe/META-INF/services

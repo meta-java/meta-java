@@ -50,7 +50,7 @@ do_compile() {
   # compilation succeed.
   oe_makeclasspath bcp -s jaxp-1.3 resolver
 
-  javac -sourcepath src -d build -cp $bcp `find src -name "*.java"`
+  javac -sourcepath src -d build -Xbootclasspath/p:$bcp `find src -name "*.java"`
 
   (cd src && find org ! -name "*.java" -exec cp {} ../build/{} \;)
 

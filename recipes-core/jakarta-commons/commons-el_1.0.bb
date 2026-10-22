@@ -7,6 +7,9 @@ SUMMARY = "Implementation of the JSP2.0 Expression Language API"
 
 SRC_URI = "http://archive.apache.org/dist/commons/el/source/${BP}-src.tar.gz"
 
+# Predates Java 5: uses "enum" as an identifier
+JAVAC_OPTIONS = "-source 1.4"
+
 DEPENDS += "jsp2.0 servlet2.4"
 RDEPENDS:${PN} = "libjsp2.0-java libservlet2.4-java"
 

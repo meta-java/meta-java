@@ -11,7 +11,7 @@ inherit java-library
 do_compile() {
   mkdir -p build
 
-  javac -sourcepath . -d build `find com -name "*.java"`
+  javac -sourcepath src/main/java -d build `find src/main/java -name "*.java"`
 
   fastjar cf ${JARFILENAME} -C build .
 }

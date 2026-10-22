@@ -31,7 +31,7 @@ do_compile() {
   mkdir -p build
 
   oe_makeclasspath cp -s xercesImpl regexp jlex cup bcel jaxp-1.3
-	scp="src:${WORKDIR}/bsf-2.4.0/src"
+	scp="src:${UNPACKDIR}/bsf-2.4.0/src"
 
   javac -J-Xmx512M -sourcepath $scp -cp $cp -d build `find src -name \*.java`
   (cd src && find org -name "*.properties" -exec cp {} ../build/{} \;)

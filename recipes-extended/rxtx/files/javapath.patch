@@ -14,7 +14,7 @@ index 1778a52..344f5ac 100644
 -		JAVAC="\$(JPATH)/bin/javac -classpath \$(CLASSPATH) -d \$(TOP)/ -O -source 1.3 -target 1.3"
 -		JAR="\$(JPATH)/bin/jar"
 -		JAVADOC="\$(JPATH)/bin/javadoc"
-+		JAVAH="gjavah -classpath \$(CLASSPATH) -d \$(DEST) -jni"
++		JAVAH="javah -classpath \$(CLASSPATH) -d \$(DEST) -jni"
 +		JAVAC="javac -classpath \$(CLASSPATH) -d \$(TOP)/ -O -source 1.3 -target 1.3"
 +		JAR="fastjar"
 +		JAVADOC="javadoc"

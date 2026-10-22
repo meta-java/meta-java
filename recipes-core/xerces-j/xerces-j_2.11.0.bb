@@ -49,7 +49,6 @@ do_compile() {
   # Prepend the bootclasspath with the earlier XML API to make
   # compilation succeed.
   oe_makeclasspath bcp -s jaxp-1.3 resolver
-	bcp=$bcp:${STAGING_DATADIR_NATIVE}/classpath/glibj.zip
 
   javac -sourcepath src -d build -cp $bcp `find src -name "*.java"`
 

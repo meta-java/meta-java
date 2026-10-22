@@ -171,5 +171,10 @@ TARGET_CXXFLAGS:append = " ${GLOBAL_FLAGS}"
 # cache since parts of the HotSpot build do not use CFLAGS.
 CACHED_CONFIGUREVARS += "ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=-std=gnu11"
 
+# musl >= 1.2.4 only declares the LFS64 interfaces (lseek64, ftruncate64, ...)
+# used by hotspot when _LARGEFILE64_SOURCE is defined.
+TARGET_CFLAGS:append:libc-musl = " -D_LARGEFILE64_SOURCE"
+TARGET_CXXFLAGS:append:libc-musl = " -D_LARGEFILE64_SOURCE"
+
 # canon-prefix-map doesn't exist in gcc 12.x
 DEBUG_PREFIX_MAP:remove = "-fcanon-prefix-map"

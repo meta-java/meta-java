@@ -28,9 +28,6 @@ addtask unpackpost before do_deletebinaries after do_unpack
 do_compile() {
   mkdir -p build
 
-	# Workaround for jamvm.
-	#bcp=${STAGING_DATADIR_NATIVE}/classpath/glibj.zip
-
   javac -sourcepath src -d build `find src -name "*.java"`
 
   fastjar cf ${JARFILENAME} -C build .

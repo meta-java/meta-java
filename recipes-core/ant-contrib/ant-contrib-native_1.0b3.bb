@@ -20,11 +20,18 @@ SRC_URI[sha256sum] = "ba3621f397af14d5a19375f391ec9bf2908c46c5558ca0df8365e04fe3
 
 S = "${UNPACKDIR}/ant-contrib"
 
+# The bundled Ivy jar is removed by do_deletebinaries (java-library.bbclass)
+# and there is no Ivy recipe, so drop the only task that needs it.
+do_deletecruft() {
+    rm -f ${S}/src/java/net/sf/antcontrib/net/URLImportTask.java
+}
+addtask deletecruft before do_patch after do_deletebinaries
+
 do_compile() {
     mkdir -p build
 
     oe_makeclasspath cp -s ant commons-cli commons-codec commons-httpclient commons-logging oro bcel xercesImpl
-    cp=build:${S}/lib/ivy/jars/ivy-1.3.1.jar:$cp
+    cp=build:$cp
 
     find src/java -name "*.java" > java_files
 

@@ -15,9 +15,7 @@ SRC_URI = "http://ftp.gnu.org/gnu/classpath/${BP}.tar.gz \
           "
 SRC_URI[sha256sum] = "1b078a39e022f86e4e2c8189b4d2789a5da414e8f1cb285587b7800b950a44de"
 
-DEPENDS = "classpath-initial-native \
-           virtual/javac-native \
-"
+DEPENDS = "virtual/javac-native"
 inherit java-library autotools
 
 JPN = "libgnuinet-java"

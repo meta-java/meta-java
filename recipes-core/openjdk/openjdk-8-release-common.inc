@@ -52,6 +52,7 @@ PATCHES_URI:append:libc-musl = "\
     file://musl-0007-hotspot-os_linux_x86-remove-glibc-dependencies-fpu_c.patch \
     file://musl-0008-jdk-musl-build-fix-use-SIGRTMAX-rather-than-__SIGRTM.patch \
     file://musl-0009-jdk-musl-has-gethostby_r.patch \
+    file://musl-0010-jdk-use-isnan-instead-of-isnanf.patch \
 "
 OBSOLETE_ISNANF_PATCH = "file://musl-0001-hotspot-stop-using-obsolete-isnanf.patch"
 OBSOLETE_ISNANF_PATCH:armv7a = ""

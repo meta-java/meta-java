@@ -48,12 +48,14 @@ do_compile() {
   (cd src/main && find . \( -name "*.properties" -or -name "*.xml" -or -name "*.mf" \) -exec cp {} ../../build/{} \;)
 
   echo "VERSION=${PV}" > build/org/apache/tools/ant/version.txt
-  echo "DATE=`date -R`" >> build/org/apache/tools/ant/version.txt
+  echo "DATE=`date -R -u -d @${SOURCE_DATE_EPOCH}`" >> build/org/apache/tools/ant/version.txt
 
   fastjar cf ${JARFILENAME} -C build .
 
-  oe_makeclasspath cp -s ecj-bootstrap jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
-  cp=${STAGING_DATADIR_JAVA_NATIVE}/ant.jar:${STAGING_DATADIR}/classpath/tools.zip:$cp
+  # Reference the jars relative to the wrapper (see files/ant) instead of
+  # hardcoding this recipe's sysroot.
+  oe_makeclasspath cp -s jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
+  cp=$(echo $cp | sed -e "s|${STAGING_DATADIR_JAVA_NATIVE}|\$JAVA_DIR|g")
   sed -i -e"s|@JAR_FILE@|$cp|" ${UNPACKDIR}/ant
 }
 

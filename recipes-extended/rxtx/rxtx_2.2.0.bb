@@ -37,8 +37,7 @@ EXTRA_OEMAKE += "RXTX_PATH=${D}${libdir_jni} \
 
 do_configure:prepend() {
     # Ugly but don't complain to me, but upstream ;-)
-    sed -e 's,bin/javah,bin/gjavah,g' \
-        -e 's,bin/jar,bin/fastjar,g' \
+    sed -e 's,bin/jar,bin/fastjar,g' \
         -e 's,\$(TOP)/libtool,\$(TOP)/\${host_alias}-libtool,g' -i ${S}/configure.in
     rm -f ${S}/acinclude.m4 \
           ${S}/aclocal.m4 \

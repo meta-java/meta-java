@@ -8,7 +8,11 @@ NO_GENERIC_LICENSE[HypersonicSQL] = "doc/hypersonic_lic.txt"
 AUTHOR = "HSQLDB Development Group"
 HOMEPAGE = "http://hsqldb.org"
 
-SRC_URI = "${SOURCEFORGE_MIRROR}/hsqldb/hsqldb_1_8_0_10.zip"
+SRC_URI = " \
+    ${SOURCEFORGE_MIRROR}/hsqldb/hsqldb_1_8_0_10.zip \
+    file://0001-jdbc-enable-the-JDBC-4.0-methods.patch \
+    file://0002-jdbc-add-the-JDBC-4.1-methods.patch \
+"
 
 S = "${UNPACKDIR}/${PN}"
 

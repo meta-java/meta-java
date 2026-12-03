@@ -1,0 +1,26 @@
+Read textdb.allow_full_path only as a Java system property
+
+Original patch by Caolán McNamara <caolan.mcnamara@collabora.com> for
+LibreOffice.
+
+Taken from Debian hsqldb1.8.0 1.8.0.10+dfsg2-4:
+https://sources.debian.org/src/hsqldb1.8.0/1.8.0.10+dfsg2-4/debian/patches/CVE-2026-101353-3.diff
+
+Upstream-Status: Inactive-Upstream [lastrelease: 2008]
+CVE: CVE-2026-101353
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+--- a/src/org/hsqldb/persist/Log.java
++++ b/src/org/hsqldb/persist/Log.java
+@@ -763,7 +763,7 @@ public class Log {
+ 
+         closeTextCache(table);
+ 
+-        if (!properties.isPropertyTrue(
++        if (!Boolean.getBoolean(
+                 HsqlDatabaseProperties.textdb_allow_full_path)) {
+             if (source.indexOf("..") != -1) {
+                 throw (Trace.error(Trace.ACCESS_IS_DENIED, source));
+-- 
+2.55.0
+

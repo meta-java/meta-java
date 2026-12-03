@@ -1,0 +1,30 @@
+LockFile: backport from 1.8.1
+
+First part of the CVE-2026-101353 fix, as done by LibreOffice.
+
+Original commit by Fred Toussi (fredt) in HSQLDB svn r3155.
+
+Taken from Debian hsqldb1.8.0 1.8.0.10+dfsg2-4:
+https://sources.debian.org/src/hsqldb1.8.0/1.8.0.10+dfsg2-4/debian/patches/CVE-2026-101353-1.diff
+
+Upstream-Status: Backport [1.8.1, svn r3155]
+CVE: CVE-2026-101353
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+--- a/src/org/hsqldb/persist/LockFile.java
++++ b/src/org/hsqldb/persist/LockFile.java
+@@ -795,9 +795,9 @@ public class LockFile {
+         try {
+             if (withCreateNewFile) {
+                 try {
+-                    file.createNewFile();
+-
+-                    return;
++                    if (file.createNewFile()) {
++                        return;
++                    }
+                 } catch (IOException ioe) {}
+             }
+ 
+-- 
+2.55.0

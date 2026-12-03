@@ -12,6 +12,11 @@ SRC_URI = " \
     ${SOURCEFORGE_MIRROR}/hsqldb/hsqldb_1_8_0_10.zip \
     file://0001-jdbc-enable-the-JDBC-4.0-methods.patch \
     file://0002-jdbc-add-the-JDBC-4.1-methods.patch \
+    file://0003-Ignore-SCRIPT-commands-in-script-and-log-files.patch \
+    file://0004-LockFile-backport-from-1.8.1.patch \
+    file://0005-Read-textdb.allow_full_path-only-as-a-system-property.patch \
+    file://0006-No-text-table-files-for-a-database-with-custom-file-access.patch \
+    file://0007-Do-not-allow-all-Java-methods-by-default.patch \
 "
 
 S = "${UNPACKDIR}/${PN}"

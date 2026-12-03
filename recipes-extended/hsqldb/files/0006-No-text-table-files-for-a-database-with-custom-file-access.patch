@@ -1,0 +1,31 @@
+No text table files for a database with a custom file access
+
+Original patch by Caolán McNamara <caolan.mcnamara@collabora.com> for
+LibreOffice.
+
+Taken from Debian hsqldb1.8.0 1.8.0.10+dfsg2-4:
+https://sources.debian.org/src/hsqldb1.8.0/1.8.0.10+dfsg2-4/debian/patches/CVE-2026-101353-4.diff
+
+Upstream-Status: Inactive-Upstream [lastrelease: 2008]
+CVE: CVE-2026-101353
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+--- a/src/org/hsqldb/persist/Log.java
++++ b/src/org/hsqldb/persist/Log.java
+@@ -763,6 +763,12 @@ public class Log {
+ 
+         closeTextCache(table);
+ 
++        // A database with a custom file access keeps all its files where that
++        // access puts them, and a text table source is a file outside it.
++        if (database.isStoredFileAccess()) {
++            throw (Trace.error(Trace.ACCESS_IS_DENIED, source));
++        }
++
+         if (!Boolean.getBoolean(
+                 HsqlDatabaseProperties.textdb_allow_full_path)) {
+             if (source.indexOf("..") != -1) {
+-- 
+2.55.0
+
+

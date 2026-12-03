@@ -26,7 +26,7 @@ do_compile() {
 
     oe_makeclasspath cp -s servlet-api-2.4
 
-    javac -sourcepath src -cp $cp -d build `find src -name "*.java" -and -not -wholename "*test*"`
+    javac -sourcepath src -cp $cp -d classes `find src -name "*.java" -and -not -wholename "*test*"`
 
     mkdir -p classes/org/hsqldb/util
     mkdir -p classes/org/hsqldb/util/sqltool

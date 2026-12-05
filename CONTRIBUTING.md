@@ -10,25 +10,54 @@ request at https://gitlab.com/meta-java/meta-java.
 Please refer to: https://docs.gitlab.com/ee/user/project/merge_requests/
 for more information on merge requests in GitLab.
 
+Before a merge request is merged, the maintainer sends it to the mailing
+list for review.
+
+Each commit must carry a Signed-off-by line with your legal name and email
+address, not just your GitLab user ID or a GitLab noreply address. Set
+user.name and user.email in git and use `git commit -s`. The maintainer
+sends your commits to the mailing list with that sign-off.
+
+Contributing via GitHub.com
+---------------------------
+
+To contribute to this layer you may fork the repository and create a pull
+request at https://github.com/meta-java/meta-java.
+
+Please refer to:
+https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork
+for more information on pull requests in GitHub.
+
+Before a pull request is merged, the maintainer sends it to the mailing
+list for review.
+
+Each commit must carry a Signed-off-by line with your legal name and email
+address, not just your GitHub user ID or a GitHub noreply address. Set
+user.name and user.email in git and use `git commit -s`. The maintainer
+sends your commits to the mailing list with that sign-off.
+
 Contributing via E-Mail
 -----------------------
 
 To contribute to this layer you may submit the patches for review to the
-mailing list (yocto-patches@lists.yoctoproject.org.).
+mailing list (yocto-patches@lists.yoctoproject.org).
 
 Please refer to:
-https://wiki.yoctoproject.org/wiki/Contribution_Guidelines#General_Information
+https://docs.yoctoproject.org/contributor-guide/submit-changes.html
 
 for some useful guidelines to be followed when submitting patches.
 
 Mailing list:
 
-    http://lists.yoctoproject.org/mailman/listinfo/yocto-patches
+    https://lists.yoctoproject.org/g/yocto-patches
+
+Mailing list archive:
+
+    https://lore.kernel.org/yocto-patches/
 
 Source code:
 
-    git://git.yoctoproject.org/meta-java
-    http://git.yoctoproject.org/git/meta-java
+    https://git.yoctoproject.org/meta-java
 
 When creating single patches, please use something like:
 
@@ -43,8 +72,6 @@ When sending patches, please use something like:
 
     git send-email --to yocto-patches@lists.yoctoproject.org <generated patch(es)>
 
-Please add the main layer maintainers to CC:
+Please add the layer maintainer to CC:
 
-  Henning Heinold <henning@itconsulting-heinold.de>
-  Otavio Salvador <otavio@ossystems.com.br>
-  Richard Leitner <richard.leitner@skidata.com>
+  Tim Orling <tim.orling@konsulko.com>

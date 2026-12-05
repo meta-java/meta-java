@@ -86,4 +86,5 @@ OPENJDK_TAG ?= "jdk8u${PV}-ga"
 OPENJDK_BUILD_NUMBER = "b01"
 # scarthgap's git fetcher treats tag= as a revision that conflicts with
 # SRCREV, so pin by SRCREV only; OPENJDK_TAG names the tag SRCREV points at.
-OPENJDK_URI = "git://github.com/openjdk/${OPENJDK_REPO}.git;protocol=https;branch=${OPENJDK_BRANCH}"
+# scarthgap unpacks git sources to git/ unless destsuffix is set.
+OPENJDK_URI = "git://github.com/openjdk/${OPENJDK_REPO}.git;protocol=https;branch=${OPENJDK_BRANCH};destsuffix=${BP}"

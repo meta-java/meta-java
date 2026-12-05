@@ -10,7 +10,7 @@ inherit java-library
 
 SRCREV = "82ffb8f3e09e77e3b1f5782c35b621e7ca742b58"
 SRC_URI = "\
-	git://github.com/mozilla/rhino;protocol=https;branch=master \
+	git://github.com/mozilla/rhino;protocol=https;branch=master;destsuffix=${BP} \
 	file://rhino \
 	file://rhino-jsc \
 	"

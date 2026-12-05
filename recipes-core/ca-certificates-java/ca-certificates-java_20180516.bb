@@ -17,7 +17,7 @@ DEPENDS = "virtual/javac-native fastjar-native"
 PACKAGE_WRITE_DEPS += "openjdk-8-native"
 
 SRC_URI = "\
-	git://salsa.debian.org/java-team/ca-certificates-java.git;branch=master;protocol=https \
+	git://salsa.debian.org/java-team/ca-certificates-java.git;branch=master;destsuffix=${BP};protocol=https \
 	file://0001-UpdateCertificates-handle-SYSROOT-environment-variab.patch \
 	file://${BPN}.hook.in \
 "

@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=5726f2e9799112bcdb199b9c7233b454"
 
 HOMEPAGE = "http://www.jcraft.com/jzlib"
 
-SRC_URI = "git://github.com/ymnk/jzlib;protocol=https;branch=master"
+SRC_URI = "git://github.com/ymnk/jzlib;protocol=https;branch=master;destsuffix=${BP}"
 
 inherit java-library
 

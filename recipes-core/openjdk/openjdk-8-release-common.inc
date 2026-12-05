@@ -84,4 +84,6 @@ OPENJDK_TAG ?= "jdk8u${PV}-ga"
 # The -ga tag points at the same commit as this build tag; used for the
 # version string reported by java -version.
 OPENJDK_BUILD_NUMBER = "b01"
-OPENJDK_URI = "git://github.com/openjdk/${OPENJDK_REPO}.git;protocol=https;branch=${OPENJDK_BRANCH};tag=${OPENJDK_TAG}"
+# scarthgap's git fetcher treats tag= as a revision that conflicts with
+# SRCREV, so pin by SRCREV only; OPENJDK_TAG names the tag SRCREV points at.
+OPENJDK_URI = "git://github.com/openjdk/${OPENJDK_REPO}.git;protocol=https;branch=${OPENJDK_BRANCH}"

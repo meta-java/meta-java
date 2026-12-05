@@ -1,5 +1,5 @@
 SUMMARY = "Lightweight 100% Java SQL Database Engine"
-LICENSE = "BSD-3-Clause AND LicenseRef-HypersonicSQL"
+LICENSE = "BSD-3-Clause & HypersonicSQL"
 LIC_FILES_CHKSUM = " \
     file://doc/hsqldb_lic.txt;md5=beb9a0581941064345aba5de7e519d53 \
     file://doc/hypersonic_lic.txt;md5=778452795343df6f459b725185966888 \

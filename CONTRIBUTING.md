@@ -1,6 +1,23 @@
 meta-java contribution guidelines
 =================================
 
+This is the blacksail (6.1) stable branch
+-----------------------------------------
+
+The blacksail branch only takes backports of changes already merged on master,
+fixes for problems that do not exist on master, and security fixes. New
+features and version upgrades go to master. Send changes for master first,
+then the backport.
+
+Mark backported commits with a "(cherry picked from commit <sha>)" line,
+referring to the master commit (`git cherry-pick -x`).
+
+Use "blacksail" in the subject prefix, for example:
+
+    git format-patch -M -s --subject-prefix='meta-java][blacksail][PATCH' -1
+
+and base patches on the blacksail branch (origin/blacksail).
+
 Contributing via GitLab.com
 ---------------------------
 

@@ -1,6 +1,23 @@
 meta-java contribution guidelines
 =================================
 
+This is the scarthgap (5.0) stable branch
+-----------------------------------------
+
+The scarthgap branch only takes backports of changes already merged on master,
+fixes for problems that do not exist on master, and security fixes. New
+features and version upgrades go to master. Send changes for master first,
+then the backport.
+
+Mark backported commits with a "(cherry picked from commit <sha>)" line,
+referring to the master commit (`git cherry-pick -x`).
+
+Use "scarthgap" in the subject prefix, for example:
+
+    git format-patch -M -s --subject-prefix='meta-java][scarthgap][PATCH' -1
+
+and base patches on the scarthgap branch (origin/scarthgap).
+
 Contributing via GitLab.com
 ---------------------------
 

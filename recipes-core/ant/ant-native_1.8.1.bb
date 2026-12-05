@@ -9,7 +9,7 @@ SRC_URI = "http://archive.apache.org/dist/ant/source/apache-ant-${PV}-src.tar.gz
 	   file://ant \
 	  "
 
-S = "${WORKDIR}/apache-ant-${PV}"
+S = "${UNPACKDIR}/apache-ant-${PV}"
 
 inherit java-library native
 
@@ -35,7 +35,7 @@ addtask deletecruft before do_patch after do_deletebinaries
 do_compile() {
   mkdir -p build
 
-  oe_makeclasspath cp -s jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
+  oe_makeclasspath cp -s jsch bsf xalan2 serializer xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
   cp=build:$cp
 
   find src/main -name "*.java" > java_files
@@ -48,18 +48,20 @@ do_compile() {
   (cd src/main && find . \( -name "*.properties" -or -name "*.xml" -or -name "*.mf" \) -exec cp {} ../../build/{} \;)
 
   echo "VERSION=${PV}" > build/org/apache/tools/ant/version.txt
-  echo "DATE=`date -R`" >> build/org/apache/tools/ant/version.txt
+  echo "DATE=`date -R -u -d @${SOURCE_DATE_EPOCH}`" >> build/org/apache/tools/ant/version.txt
 
   fastjar cf ${JARFILENAME} -C build .
 
-  oe_makeclasspath cp -s ecj-bootstrap jsch bsf xalan2 xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
-  cp=${STAGING_DATADIR_JAVA_NATIVE}/ant.jar:${STAGING_DATADIR}/classpath/tools.zip:$cp
-  sed -i -e"s|@JAR_FILE@|$cp|" ${WORKDIR}/ant
+  # Reference the jars relative to the wrapper (see files/ant) instead of
+  # hardcoding this recipe's sysroot.
+  oe_makeclasspath cp -s jsch bsf xalan2 serializer xercesImpl resolver gnumail gnujaf bcel regexp log4j1.2 antlr oro junit jdepend commons-net commons-logging
+  cp=$(echo $cp | sed -e "s|${STAGING_DATADIR_JAVA_NATIVE}|\$JAVA_DIR|g")
+  sed -i -e"s|@JAR_FILE@|$cp|" ${UNPACKDIR}/ant
 }
 
 do_install:append() {
 	install -d ${D}${bindir}
-	install -m 0755 ${WORKDIR}/ant ${D}${bindir}
+	install -m 0755 ${UNPACKDIR}/ant ${D}${bindir}
 }
 
 SRC_URI[sha256sum] = "4f39057af228663c3cfb6dcfbee603a071a7e3cf48c95c30869ed81c5fcf21c8"

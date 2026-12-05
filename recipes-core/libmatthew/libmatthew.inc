@@ -3,15 +3,13 @@ AUTHOR = "Matthew Johnson <web@matthew.ath.cx>"
 HOMEPAGE = "http://www.matthew.ath.cx/projects/java"
 SECTION = "libs"
 LICENSE = "MIT"
-DEPENDS = "virtual/java-native classpath-native classpath"
+DEPENDS = "virtual/java-native"
 
 
-S = "${WORKDIR}/libmatthew-java-${PV}"
+S = "${UNPACKDIR}/libmatthew-java-${PV}"
 
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
 inherit java-library
-
-include recipes-core/classpath/classpath-features-check.inc
 
 # Some internal version numbers which change from time to time.
 # Allowing to override them makes this include file more
@@ -26,8 +24,8 @@ do_compile() {
     oe_runmake \
         JAVAC="javac" \
         JAR="fastjar" \
-        JAVAH="gjavah" \
-        INCLUDES="-I${STAGING_INCDIR}/classpath" \
+        JAVAH="javah" \
+        INCLUDES="-I${STAGING_LIBDIR_NATIVE}/jvm/openjdk-8-native/include -I${STAGING_LIBDIR_NATIVE}/jvm/openjdk-8-native/include/linux" \
         LDFLAGS="-fpic -shared -lc ${LDFLAGS}" \
         LD="${CC}" \
         CFLAGS="-fpic -Wall -Os -pedantic -std=c99 -Werror"

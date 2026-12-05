@@ -2,7 +2,7 @@ SUMMARY = "Lexical analyzer generator for Java"
 AUTHOR = "Elliot Berk, A. Appel, C. Scott Ananian"
 
 JLEX_MAIN_FILENAME = "jlex-${PV}-Main.java"
-LICENSE = "JLEX"
+LICENSE = "LicenseRef-JLEX"
 LIC_FILES_CHKSUM = "file://${JLEX_MAIN_FILENAME};beginline=148;endline=166;md5=9bf4a6a951053991db64f9d7330d648a"
 
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
@@ -12,18 +12,16 @@ RDEPENDS:${PN}:class-native = ""
 
 inherit java-library
 
-SRC_URI = "http://www.cs.princeton.edu/~appel/modern/java/JLex/Archive/${PV}/Main.java;downloadfilename=${JLEX_MAIN_FILENAME} \
-           file://jlex \
+SRC_URI = "http://www.cs.princeton.edu/~appel/modern/java/JLex/Archive/${PV}/Main.java;downloadfilename=${JLEX_MAIN_FILENAME};subdir=${BP} \
+           file://jlex;subdir=${BP} \
           "
-
-S = "${WORKDIR}"
 
 do_configure() {
   sed -i \
     -e "s|OE_STAGING_BINDIR|${bindir}|" \
     -e "s|OE_STAGING_DATADIR_JAVA|${datadir_java}|" \
     -e "s|OE_JLEX_JAR|${BP}.jar|" \
-    ${WORKDIR}/jlex
+    ${S}/jlex
 }
 
 do_compile() {

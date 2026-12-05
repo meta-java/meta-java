@@ -1,4 +1,4 @@
-From be1397b2106874869eebfc0b21943f1976a97f1b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Haiqing Bai <Haiqing.Bai@windriver.com>
 Date: Thu, 2 Jan 2020 13:45:42 +0100
 Subject: [PATCH] autoconf: handle extra output
@@ -7,8 +7,9 @@ When adding the environment variable JAVA_TOOL_OPTIONS an extra line
 in the output from 'java -version' is produced. As this output is
 parsed by configure script the extra line has to be filtered out.
 
-Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
+Upstream-Status: Pending
 
+Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
 ---
  common/autoconf/boot-jdk.m4 | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)

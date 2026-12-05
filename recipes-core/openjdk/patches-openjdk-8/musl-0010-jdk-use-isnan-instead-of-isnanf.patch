@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Filipe Pires <filipe.pires@konsulko.com>
+Date: Thu, 22 Oct 2026 17:19:56 +0100
+Subject: [PATCH] jdk: use isnan() instead of isnanf() on Linux
+
+isnanf() is a glibc extension that musl does not provide, and with GCC 14
+implicit function declarations are errors:
+
+  jdk/src/solaris/native/common/jdk_util_md.h:40:19: error: implicit
+  declaration of function 'isnanf' [-Wimplicit-function-declaration]
+
+C99 isnan() is a type generic macro and works for float as well.
+
+Upstream-Status: Pending
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+---
+ jdk/src/solaris/native/common/jdk_util_md.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/jdk/src/solaris/native/common/jdk_util_md.h b/jdk/src/solaris/native/common/jdk_util_md.h
+index c13bb779..b5e4a140 100644
+--- a/jdk/src/solaris/native/common/jdk_util_md.h
++++ b/jdk/src/solaris/native/common/jdk_util_md.h
+@@ -37,7 +37,8 @@
+ #define ISNAND(d) isnan(d)
+ #elif defined(__linux__) || defined(_ALLBSD_SOURCE)
+ #include <math.h>
+-#define ISNANF(f) isnanf(f)
++/* isnanf() is a glibc extension, C99 isnan() is type generic */
++#define ISNANF(f) isnan(f)
+ #define ISNAND(d) isnan(d)
+ #elif defined(_AIX)
+ #include <math.h>

@@ -1,10 +1,18 @@
 #!/bin/sh
 
+# Paths are resolved at runtime, so that this script keeps working when it is
+# staged into a different sysroot.
+ANT_BASE=$(cd "$(dirname "$0")/.." && pwd)
+JAVA_DIR=$ANT_BASE/share/java
+
+# tools.jar of the JDK providing javac, needed by the <javac> task.
+JDK_DIR=$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")
+
 export CLASSPATH
-CLASSPATH=$CLASSPATH:@JAR_FILE@
+CLASSPATH=$CLASSPATH:$JAVA_DIR/ant.jar:$JDK_DIR/lib/tools.jar:@JAR_FILE@
 
 if [ ! $JAVA ];then
 	JAVA=java
 fi
 
-$JAVA org.apache.tools.ant.launch.Launcher $*
+$JAVA $ANT_OPTS org.apache.tools.ant.launch.Launcher $*

@@ -1,28 +1,17 @@
 SUMMARY = "Java runtime based upon the OpenJDK Project"
 HOMEPAGE = "http://openjdk.java.net/"
-LICENSE  = "GPL-2.0-with-classpath-exception"
+LICENSE = "GPL-2.0-only WITH Classpath-exception-2.0"
 
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3e0b59f8fac05c3c03d4a26bbda13f8f"
 
 require openjdk-common.inc
 
 AUTOTOOLS_SCRIPT_PATH = "${S}/common/autoconf/"
-export AUTOCONF_DIR="${AUTOTOOLS_SCRIPT_PATH}"
+export AUTOCONF_DIR = "${AUTOTOOLS_SCRIPT_PATH}"
 FILESPATH =. "${FILE_DIRNAME}/patches-openjdk-8:"
-
-# for weird openjdk-common.inc
-S = "${WORKDIR}/${OPENJDK_HG_U}-${OPENJDK_CHANGESET}"
 
 SRC_URI = "\
     ${OPENJDK_URI} \
-    ${HOTSPOT_URI} \
-    ${CORBA_URI} \
-    ${JAXP_URI} \
-    ${JAXWS_URI} \
-    ${JDK_URI} \
-    ${LANGTOOLS_URI} \
-    ${NASHORN_URI} \
-    file://LICENSE \
     ${PATCHES_URI} \
 "
 
@@ -31,26 +20,11 @@ do_configure:prepend () {
     sed -i 's#\$TOPDIR#${S}#g' ${S}/common/autoconf/configure.ac
 }
 
-do_unpack_extract_submodules () {
-    cd "${S}"
-    # tar --transform
-    tar xjf ${WORKDIR}/${CORBA_FILE_LOCAL} --transform "s,-${CORBA_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${HOTSPOT_FILE_LOCAL} --transform "s,-${HOTSPOT_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${JAXP_FILE_LOCAL} --transform "s,-${JAXP_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${JAXWS_FILE_LOCAL} --transform "s,-${JAXWS_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${JDK_FILE_LOCAL} --transform "s,-${JDK_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${LANGTOOLS_FILE_LOCAL} --transform "s,-${LANGTOOLS_CHANGESET},,g"
-    tar xjf ${WORKDIR}/${NASHORN_FILE_LOCAL} --transform "s,-${NASHORN_CHANGESET},,g"
-}
-
 do_patch:prepend() {
-    # use do_patch:prepend syntax and not pre/postfuncs to
-    # call do_unpack_extract_submodules
+    # use do_patch:prepend syntax and not pre/postfuncs
     # *) the archiver.bbclass modifies WORKDIR, S, B,...
     #    and those modifications are lost otherwise,
     #    which leads to build failures in do_unpack_and_patch -> do_patch
-    func = 'do_unpack_extract_submodules'
-    bb.build.exec_func(func, d)
 
     # delete X11 wrappers if x11 is not part of PACKAGECONFIG
     if bb.utils.contains('PACKAGECONFIG', 'x11', False, True, d):
@@ -168,18 +142,16 @@ def jdk_configure_options(d):
     options = package_config_option_cleanup(d)
     return options[3]
 
-#do_unpack[postfuncs] += "do_unpack_extract_submodules"
-#do_unpack[postfuncs] += "${@bb.utils.contains('PACKAGECONFIG', 'x11', '', 'do_unpack_delete_X11_wrappers', d)}"
-
 export DEBUG_BINARIES = "true"
 
 ALTERNATIVE_PRIORITY = "50"
 
 OPENJDK_UPDATE_VERSION = "${PV}"
-OPENJDK_BUILD_NUMBER = "ga"
 EXTRA_OECONF:append = "\
         --with-build-number=${OPENJDK_BUILD_NUMBER} \
         --with-update-version=${OPENJDK_UPDATE_VERSION} \
+        --with-milestone=fcs \
+        --with-native-debug-symbols=internal \
 "
 
 # Since v6, GCC sets the default C++ standard to C++14 and introduces
@@ -194,6 +166,15 @@ BUILD_CXXFLAGS:append = " ${GLOBAL_FLAGS}"
 # flags for -cross
 TARGET_CFLAGS:append = " ${GLOBAL_FLAGS}"
 TARGET_CXXFLAGS:append = " ${GLOBAL_FLAGS}"
+
+# OpenJDK 8 does not build with C23. Force gnu11 through the autoconf
+# cache since parts of the HotSpot build do not use CFLAGS.
+CACHED_CONFIGUREVARS += "ac_cv_prog_cc_c23=no ac_cv_prog_cc_c11=-std=gnu11"
+
+# musl >= 1.2.4 only declares the LFS64 interfaces (lseek64, ftruncate64, ...)
+# used by hotspot when _LARGEFILE64_SOURCE is defined.
+TARGET_CFLAGS:append:libc-musl = " -D_LARGEFILE64_SOURCE"
+TARGET_CXXFLAGS:append:libc-musl = " -D_LARGEFILE64_SOURCE"
 
 # canon-prefix-map doesn't exist in gcc 12.x
 DEBUG_PREFIX_MAP:remove = "-fcanon-prefix-map"

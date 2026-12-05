@@ -1,31 +1,33 @@
-From 3028795037c3440415f3e8904e8015fbd480ab15 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Jens Rehsack <rehsack@gmail.com>
 Date: Thu, 2 Jan 2020 10:22:19 +0100
-Subject: [PATCH 1010/1013] hotspot: fix shark build (common)
+Subject: [PATCH] hotspot: fix shark build (common)
+
+Upstream-Status: Pending
 
 Signed-off-by: Richard Leitner <richard.leitner@skidata.com>
 ---
- make/Makefile                               |  2 +-
- src/cpu/zero/vm/interpreter_zero.cpp        |  2 +-
- src/share/vm/ci/ciTypeFlow.cpp              |  4 ++
- src/share/vm/classfile/systemDictionary.cpp |  4 ++
- src/share/vm/runtime/handles.inline.hpp     |  8 +++-
- src/share/vm/shark/llvmHeaders.hpp          |  4 ++
- src/share/vm/shark/sharkCompiler.cpp        | 39 ++++++++++++++++---
- src/share/vm/shark/sharkCompiler.hpp        |  2 +
- src/share/vm/shark/sharkContext.cpp         |  9 ++++-
- src/share/vm/shark/sharkContext.hpp         | 43 ++++++++++++++++++++-
- src/share/vm/shark/sharkEntry.hpp           |  1 +
- src/share/vm/shark/sharkIntrinsics.cpp      |  4 ++
- src/share/vm/shark/sharkRuntime.cpp         |  1 +
- src/share/vm/shark/sharkTopLevelBlock.cpp   | 12 ++++++
+ hotspot/make/Makefile                         |  2 +-
+ hotspot/src/cpu/zero/vm/interpreter_zero.cpp  |  2 +-
+ hotspot/src/share/vm/ci/ciTypeFlow.cpp        |  4 ++
+ .../share/vm/classfile/systemDictionary.cpp   |  4 ++
+ .../src/share/vm/runtime/handles.inline.hpp   |  8 +++-
+ hotspot/src/share/vm/shark/llvmHeaders.hpp    |  4 ++
+ hotspot/src/share/vm/shark/sharkCompiler.cpp  | 39 ++++++++++++++---
+ hotspot/src/share/vm/shark/sharkCompiler.hpp  |  2 +
+ hotspot/src/share/vm/shark/sharkContext.cpp   |  9 +++-
+ hotspot/src/share/vm/shark/sharkContext.hpp   | 43 ++++++++++++++++++-
+ hotspot/src/share/vm/shark/sharkEntry.hpp     |  1 +
+ .../src/share/vm/shark/sharkIntrinsics.cpp    |  4 ++
+ hotspot/src/share/vm/shark/sharkRuntime.cpp   |  1 +
+ .../src/share/vm/shark/sharkTopLevelBlock.cpp | 12 ++++++
  14 files changed, 123 insertions(+), 12 deletions(-)
 
 diff --git a/hotspot/make/Makefile b/hotspot/make/Makefile
-index de2607c71..3054c3fe8 100644
+index ad195763..53b5ea04 100644
 --- a/hotspot/make/Makefile
 +++ b/hotspot/make/Makefile
-@@ -536,7 +536,7 @@ $(EXPORT_INCLUDE_DIR)/%:			$(SHARK_BUILD_DIR)/../generated/jvmtifiles/%
+@@ -525,7 +525,7 @@ $(EXPORT_INCLUDE_DIR)/%:			$(SHARK_BUILD_DIR)/../generated/jvmtifiles/%
  # Unix
  $(EXPORT_JRE_LIB_ARCH_DIR)/%.$(LIBRARY_SUFFIX): $(SHARK_BUILD_DIR)/%.$(LIBRARY_SUFFIX)
  	$(install-file)
@@ -35,7 +37,7 @@ index de2607c71..3054c3fe8 100644
  $(EXPORT_JRE_LIB_ARCH_DIR)/%.diz:		$(SHARK_BUILD_DIR)/%.diz
  	$(install-file)
 diff --git a/hotspot/src/cpu/zero/vm/interpreter_zero.cpp b/hotspot/src/cpu/zero/vm/interpreter_zero.cpp
-index 7172443db..5a4b4ad56 100644
+index 7172443d..5a4b4ad5 100644
 --- a/hotspot/src/cpu/zero/vm/interpreter_zero.cpp
 +++ b/hotspot/src/cpu/zero/vm/interpreter_zero.cpp
 @@ -49,7 +49,7 @@
@@ -48,7 +50,7 @@ index 7172443db..5a4b4ad56 100644
  #endif
  
 diff --git a/hotspot/src/share/vm/ci/ciTypeFlow.cpp b/hotspot/src/share/vm/ci/ciTypeFlow.cpp
-index 4707cc96e..a2b297ca0 100644
+index 4707cc96..a2b297ca 100644
 --- a/hotspot/src/share/vm/ci/ciTypeFlow.cpp
 +++ b/hotspot/src/share/vm/ci/ciTypeFlow.cpp
 @@ -35,8 +35,10 @@
@@ -79,10 +81,10 @@ index 4707cc96e..a2b297ca0 100644
          flow_block(blk, temp_vector, temp_set);
          if (failing()) return; // Watch for bailouts.
 diff --git a/hotspot/src/share/vm/classfile/systemDictionary.cpp b/hotspot/src/share/vm/classfile/systemDictionary.cpp
-index df4d56f6f..b1dd335cb 100644
+index e9b2f9aa..aa153266 100644
 --- a/hotspot/src/share/vm/classfile/systemDictionary.cpp
 +++ b/hotspot/src/share/vm/classfile/systemDictionary.cpp
-@@ -2371,6 +2371,7 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
+@@ -2402,6 +2402,7 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
      spe = NULL;
      // Must create lots of stuff here, but outside of the SystemDictionary lock.
      m = Method::make_method_handle_intrinsic(iid, signature, CHECK_(empty));
@@ -90,7 +92,7 @@ index df4d56f6f..b1dd335cb 100644
      if (!Arguments::is_interpreter_only()) {
        // Generate a compiled form of the MH intrinsic.
        AdapterHandlerLibrary::create_native_wrapper(m);
-@@ -2380,6 +2381,7 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
+@@ -2411,6 +2412,7 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
                     "out of space in CodeCache for method handle intrinsic", empty);
        }
      }
@@ -98,7 +100,7 @@ index df4d56f6f..b1dd335cb 100644
      // Now grab the lock.  We might have to throw away the new method,
      // if a racing thread has managed to install one at the same time.
      {
-@@ -2393,9 +2395,11 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
+@@ -2424,9 +2426,11 @@ methodHandle SystemDictionary::find_method_handle_intrinsic(vmIntrinsics::ID iid
    }
  
    assert(spe != NULL && spe->method() != NULL, "");
@@ -111,7 +113,7 @@ index df4d56f6f..b1dd335cb 100644
  }
  
 diff --git a/hotspot/src/share/vm/runtime/handles.inline.hpp b/hotspot/src/share/vm/runtime/handles.inline.hpp
-index 761596a50..ca950c154 100644
+index 761596a5..ca950c15 100644
 --- a/hotspot/src/share/vm/runtime/handles.inline.hpp
 +++ b/hotspot/src/share/vm/runtime/handles.inline.hpp
 @@ -51,6 +51,12 @@ inline Handle::Handle(Thread* thread, oop obj) {
@@ -137,7 +139,7 @@ index 761596a50..ca950c154 100644
    } else {                                                             \
      _thread = NULL;                                                    \
 diff --git a/hotspot/src/share/vm/shark/llvmHeaders.hpp b/hotspot/src/share/vm/shark/llvmHeaders.hpp
-index 05ef7fea1..4d40ae3dd 100644
+index 05ef7fea..4d40ae3d 100644
 --- a/hotspot/src/share/vm/shark/llvmHeaders.hpp
 +++ b/hotspot/src/share/vm/shark/llvmHeaders.hpp
 @@ -35,7 +35,11 @@
@@ -153,7 +155,7 @@ index 05ef7fea1..4d40ae3dd 100644
  
  // includes specific to each version
 diff --git a/hotspot/src/share/vm/shark/sharkCompiler.cpp b/hotspot/src/share/vm/shark/sharkCompiler.cpp
-index 86c09932a..462eb98a7 100644
+index 86c09932..462eb98a 100644
 --- a/hotspot/src/share/vm/shark/sharkCompiler.cpp
 +++ b/hotspot/src/share/vm/shark/sharkCompiler.cpp
 @@ -61,11 +61,25 @@ SharkCompiler::SharkCompiler()
@@ -252,7 +254,7 @@ index 86c09932a..462eb98a7 100644
    assert(code != NULL, "code must be != NULL");
    entry->set_entry_point(code);
 diff --git a/hotspot/src/share/vm/shark/sharkCompiler.hpp b/hotspot/src/share/vm/shark/sharkCompiler.hpp
-index 974002988..36b5b2427 100644
+index 97400298..36b5b242 100644
 --- a/hotspot/src/share/vm/shark/sharkCompiler.hpp
 +++ b/hotspot/src/share/vm/shark/sharkCompiler.hpp
 @@ -40,6 +40,8 @@ class SharkCompiler : public AbstractCompiler {
@@ -265,7 +267,7 @@ index 974002988..36b5b2427 100644
    const char *name()     { return "shark"; }
  
 diff --git a/hotspot/src/share/vm/shark/sharkContext.cpp b/hotspot/src/share/vm/shark/sharkContext.cpp
-index 0fc86f0b1..e16318ccf 100644
+index 0fc86f0b..e16318cc 100644
 --- a/hotspot/src/share/vm/shark/sharkContext.cpp
 +++ b/hotspot/src/share/vm/shark/sharkContext.cpp
 @@ -34,8 +34,13 @@
@@ -285,7 +287,7 @@ index 0fc86f0b1..e16318ccf 100644
    _module = new Module(name, *this);
  
 diff --git a/hotspot/src/share/vm/shark/sharkContext.hpp b/hotspot/src/share/vm/shark/sharkContext.hpp
-index 952cf13b7..85b48e99a 100644
+index 952cf13b..85b48e99 100644
 --- a/hotspot/src/share/vm/shark/sharkContext.hpp
 +++ b/hotspot/src/share/vm/shark/sharkContext.hpp
 @@ -29,6 +29,8 @@
@@ -364,7 +366,7 @@ index 952cf13b7..85b48e99a 100644
  
    // Basic types
 diff --git a/hotspot/src/share/vm/shark/sharkEntry.hpp b/hotspot/src/share/vm/shark/sharkEntry.hpp
-index e0f535c69..c079e255a 100644
+index e0f535c6..c079e255 100644
 --- a/hotspot/src/share/vm/shark/sharkEntry.hpp
 +++ b/hotspot/src/share/vm/shark/sharkEntry.hpp
 @@ -27,6 +27,7 @@
@@ -376,7 +378,7 @@ index e0f535c69..c079e255a 100644
  class SharkContext;
  
 diff --git a/hotspot/src/share/vm/shark/sharkIntrinsics.cpp b/hotspot/src/share/vm/shark/sharkIntrinsics.cpp
-index 9ad91c96d..560bb83f4 100644
+index 9ad91c96..560bb83f 100644
 --- a/hotspot/src/share/vm/shark/sharkIntrinsics.cpp
 +++ b/hotspot/src/share/vm/shark/sharkIntrinsics.cpp
 @@ -265,7 +265,11 @@ void SharkIntrinsics::do_Unsafe_compareAndSwapInt() {
@@ -392,7 +394,7 @@ index 9ad91c96d..560bb83f4 100644
    state()->push(
      SharkValue::create_jint(
 diff --git a/hotspot/src/share/vm/shark/sharkRuntime.cpp b/hotspot/src/share/vm/shark/sharkRuntime.cpp
-index fd9916e11..1ae03753e 100644
+index fd9916e1..1ae03753 100644
 --- a/hotspot/src/share/vm/shark/sharkRuntime.cpp
 +++ b/hotspot/src/share/vm/shark/sharkRuntime.cpp
 @@ -32,6 +32,7 @@
@@ -404,7 +406,7 @@ index fd9916e11..1ae03753e 100644
  using namespace llvm;
  
 diff --git a/hotspot/src/share/vm/shark/sharkTopLevelBlock.cpp b/hotspot/src/share/vm/shark/sharkTopLevelBlock.cpp
-index 243183c07..601ca7925 100644
+index 243183c0..601ca792 100644
 --- a/hotspot/src/share/vm/shark/sharkTopLevelBlock.cpp
 +++ b/hotspot/src/share/vm/shark/sharkTopLevelBlock.cpp
 @@ -1732,7 +1732,11 @@ void SharkTopLevelBlock::do_new() {
@@ -443,6 +445,3 @@ index 243183c07..601ca7925 100644
    builder()->CreateCondBr(
      builder()->CreateICmpEQ(lock, check),
      released_fast, slow_path);
--- 
-2.26.2
-

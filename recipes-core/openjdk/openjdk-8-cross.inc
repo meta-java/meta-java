@@ -2,7 +2,7 @@ JDK_HOME = "${libdir_jvm}/openjdk-8"
 JRE_HOME = "${libdir_jvm}/openjre-8"
 
 DEPENDS = "\
-    openjdk-8-native zip-native ant-native libxslt \
+    openjdk-8-native zip-native unzip-native libxslt \
     libffi fontconfig freetype \
 "
 
@@ -13,7 +13,6 @@ PRIVATE_LIBS = "\
     libjdwp.so libjli.so libjpeg.so libjsdt.so libjsig.so libjvm.so liblcms.so \
     libmanagement.so libmlib_image.so libnet.so libnio.so libnpt.so libsaproc.so \
     libsctp.so libsplashscreen.so libsunec.so libunpack.so libverify.so libzip.so \
-    libfreetype.so.6 \
 "
 
 PACKAGECONFIG ??= " \
@@ -51,6 +50,7 @@ SRC_URI:append = "\
     file://jvm.cfg \
     file://0011-autoconf-fix-CC-with-arguments-detection.patch \
     file://0012-autoconf-NativeCompilation-remove-sysroot.patch \
+    file://1016-hotspot-adlc-do-not-emit-line-directives.patch \
 "
 
 EXTRA_OECONF:append = "\
@@ -67,6 +67,7 @@ EXTRA_OECONF:append = "\
     --with-extra-cflags='${CFLAGS}' \
     --with-extra-cxxflags='${CXXFLAGS}' \
     --with-extra-ldflags='${LDFLAGS}' \
+    --with-extra-asflags='${DEBUG_PREFIX_MAP}' \
     --with-freetype-include=${STAGING_INCDIR}/freetype2 \
     --with-freetype-lib=${STAGING_LIBDIR} \
     \
@@ -102,7 +103,7 @@ do_install:append() {
 do_install[vardepsexclude] += "BB_NUMBER_THREADS"
 
 export MAKE_VERBOSE = "y"
-export MFLAGS="${@jdk_make_options(d)} MAKE_VERBOSE=y QUIETLY= VERBOSE=-s LOG_LEVEL=trace STRIP_POLICY=no_strip"
+export MFLAGS = "${@jdk_make_options(d)} MAKE_VERBOSE=y QUIETLY= VERBOSE=-s LOG_LEVEL=trace STRIP_POLICY=no_strip"
 
 EXTRA_OEMAKE:append = '\
     ${@jdk_make_options(d)} \

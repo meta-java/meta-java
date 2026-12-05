@@ -1,6 +1,6 @@
 SUMMARY = "Full Java CommAPI implementation"
 DEPENDS = "virtual/javac-native"
-LICENSE = "RXTXv2.1"
+LICENSE = "LicenseRef-RXTXv2.1"
 LIC_FILES_CHKSUM = "file://COPYING;md5=32303a23463f90b12a7d1dafb8deabf4"
 PR = "r3"
 
@@ -20,11 +20,13 @@ SRC_URI = "http://rxtx.qbang.org/pub/rxtx/rxtx-2.2pre2.zip \
            file://fix_snprintf.patch \
            file://format_security.patch \
            file://0001-Support-Freescale-i.MX-serial-ports.patch \
-           file://javapath.patch"
+           file://javapath.patch \
+           file://include-sys-sysmacros.patch \
+           "
 
 SRC_URI[sha256sum] = "3c30373e760f444def3650c76c5a00ae12fb1d860ec008750d084f4880495b03"
 
-S = "${WORKDIR}/rxtx-2.2pre2"
+S = "${UNPACKDIR}/rxtx-2.2pre2"
 
 INSANE_SKIP:${JPN} += "dev-so"
 
@@ -32,14 +34,16 @@ PACKAGE_ARCH = "${TUNE_PKGARCH}"
 inherit autotools-brokensep java-library remove-libtool
 
 JARFILENAME = "RXTXcomm.jar"
+
+# Several javah invocations create the same output directory in parallel and
+# race: "Error: The directory x86_64-oe-linux-gnu could not be create for output."
+PARALLEL_MAKE = ""
 EXTRA_OEMAKE += "RXTX_PATH=${D}${libdir_jni} \
                  JHOME=${D}${datadir_java}/ext"
 
 do_configure:prepend() {
     # Ugly but don't complain to me, but upstream ;-)
-    sed -e 's,bin/javah,bin/gjavah,g' \
-        -e 's,bin/jar,bin/fastjar,g' \
-        -e 's,\$(TOP)/libtool,\$(TOP)/\${host_alias}-libtool,g' -i ${S}/configure.in
+    sed -e 's,bin/jar,bin/fastjar,g' -i ${S}/configure.in
     rm -f ${S}/acinclude.m4 \
           ${S}/aclocal.m4 \
           ${S}/ltconfig \

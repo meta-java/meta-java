@@ -3,9 +3,10 @@ LICENSE = "BSD-4-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=d40c660a53e36a103a35c170d38d0ef6"
 HOMEPAGE = "http://www.extreme.indiana.edu/xgws/xsoap/xpp/"
 
-SRC_URI = "http://www.extreme.indiana.edu/xgws/xsoap/xpp/download/PullParser2/PullParser2.1.10.tgz"
+# The original site is gone, use the copy archived by the Internet Archive.
+SRC_URI = "https://web.archive.org/web/2015id_/http://www.extreme.indiana.edu/xgws/xsoap/xpp/download/PullParser2/PullParser2.1.10.tgz"
 
-S = "${WORKDIR}/PullParser${PV}"
+S = "${UNPACKDIR}/PullParser${PV}"
 
 inherit java-library
 
@@ -21,7 +22,8 @@ do_compile() {
 
     findpath="$(echo "$sourcepath" | tr : " ")"
 
-    javac -sourcepath $sourcepath -d build-oe `find $findpath -name "*.java"`
+    # Predates Java 5, uses "enum" as an identifier
+    javac -source 1.4 -sourcepath $sourcepath -d build-oe `find $findpath -name "*.java"`
 
     mkdir -p build-oe/META-INF/services
     cp src/java/drivers/jaxp11/META-INF/services/javax.xml.parsers.SAXParserFactory build-oe/META-INF/services

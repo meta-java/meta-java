@@ -5,7 +5,7 @@ AUTHOR = "Apache Software Foundation"
 
 SRC_URI = "http://archive.apache.org/dist/jakarta/poi/release/src/${BPN}-src-${PV}-FINAL-20070503.tar.gz"
 
-S = "${WORKDIR}/${BPN}-3.0-rc4"
+S = "${UNPACKDIR}/${BPN}-3.0-rc4"
 
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
 
@@ -18,7 +18,7 @@ do_compile() {
 
   oe_makeclasspath cp -s commons-collections3 commons-logging commons-lang commons-beanutils log4j-1.2 xalan2
 
-  javac -sourcepath src/java -cp $cp -d build \
+  javac -encoding ISO-8859-1 -sourcepath src/java -cp $cp -d build \
     `find src/java -name \*.java`
 
   (cd src/java && find . -name "*.properties" -exec cp {} ../../build/{} \;)

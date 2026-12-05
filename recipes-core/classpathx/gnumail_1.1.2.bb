@@ -1,6 +1,6 @@
 SUMMARY = "GNU's free implementation of the JavaMail API specification"
 AUTHOR = "GNU ClasspathX"
-LICENSE = "GPL-2.0-with-GCC-exception"
+LICENSE = "GPL-2.0-or-later WITH GCC-exception-2.0"
 PR = "r1"
 LIC_FILES_CHKSUM = "file://COPYING;md5=14bc6ee8b2e2b409be599212867d126e"
 
@@ -11,7 +11,7 @@ SRC_URI = "http://ftp.gnu.org/gnu/classpathx/mail-${PV}.tar.gz \
 
 inherit java-library autotools
 
-S = "${WORKDIR}/mail-${PV}"
+S = "${UNPACKDIR}/mail-${PV}"
 
 DEPENDS += "gnujaf inetlib"
 

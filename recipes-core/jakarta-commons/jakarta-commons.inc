@@ -7,13 +7,15 @@ INC_PR = "r0"
 
 inherit java-library
 
-S = "${WORKDIR}/${BP}-src"
+S = "${UNPACKDIR}/${BP}-src"
 
 # Directory in which the projects sources are located.
 MAINSOURCES = "src/java"
 
 # Directories which should appear in the -sourcepath argument.
 COMPILE_SOURCEPATH = "src/java"
+# Extra javac options, e.g. -source for code predating Java 5
+JAVAC_OPTIONS ?= ""
 
 COMPILE_FINDARGS = "-name '*.java'"
 FINDARGS = "-name '*.properties'"
@@ -43,8 +45,8 @@ do_compile() {
        cp=.
     fi
 
-    echo "javac -sourcepath ${COMPILE_SOURCEPATH} -cp $cp -d build \`find ${MAINSOURCES} ${COMPILE_FINDARGS}\`"
-    javac -sourcepath ${COMPILE_SOURCEPATH} -cp $cp -d build `find ${MAINSOURCES} ${COMPILE_FINDARGS}`
+    echo "javac ${JAVAC_OPTIONS} -sourcepath ${COMPILE_SOURCEPATH} -cp $cp -d build \`find ${MAINSOURCES} ${COMPILE_FINDARGS}\`"
+    javac ${JAVAC_OPTIONS} -sourcepath ${COMPILE_SOURCEPATH} -cp $cp -d build `find ${MAINSOURCES} ${COMPILE_FINDARGS}`
 
     # Copy extraneous files
     echo "(cd ${MAINSOURCES} && find . ${FINDARGS} -exec cp {} ../../build/{} \;)"

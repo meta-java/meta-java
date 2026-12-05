@@ -20,7 +20,7 @@ SRC_URI = "http://archive.apache.org/dist/xerces/j/source/Xerces-J-src.${PV}.tar
 # https://bugzilla.redhat.com/show_bug.cgi?id=1567542
 CVE_STATUS[CVE-2018-2799] = "not-applicable-platform: Issue only applies on some Oracle Java SE and Red Hat Enterprise Linux versions"
 
-S = "${WORKDIR}/xerces-2_11_0"
+S = "${UNPACKDIR}/xerces-2_11_0"
 
 inherit java-library
 
@@ -49,9 +49,8 @@ do_compile() {
   # Prepend the bootclasspath with the earlier XML API to make
   # compilation succeed.
   oe_makeclasspath bcp -s jaxp-1.3 resolver
-	bcp=$bcp:${STAGING_DATADIR_NATIVE}/classpath/glibj.zip
 
-  javac -sourcepath src -d build -cp $bcp `find src -name "*.java"`
+  javac -sourcepath src -d build -Xbootclasspath/p:$bcp `find src -name "*.java"`
 
   (cd src && find org ! -name "*.java" -exec cp {} ../build/{} \;)
 

@@ -4,7 +4,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=35235e1ea47db355da0627f8d93e3a6c"
 
 HOMEPAGE = "http://www.extreme.indiana.edu/xgws/xsoap/xpp/mxp1"
 
-SRC_URI = "http://www.extreme.indiana.edu/dist/java-repository/xpp3/distributions/${P}_src.tgz"
+# The original site is gone, use the copy archived by the Internet Archive.
+SRC_URI = "https://web.archive.org/web/2015id_/http://www.extreme.indiana.edu/dist/java-repository/xpp3/distributions/${P}_src.tgz"
 
 inherit java-library
 

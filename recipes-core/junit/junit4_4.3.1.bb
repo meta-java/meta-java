@@ -4,9 +4,9 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/CPL-1.0;md5=5295cd12fc5acc87bf1
 AUTHOR = "junit.org"
 HOMEPAGE = "http://www.junit.org"
 
-SRC_URI = "http://downloads.sourceforge.net/junit/junit-${PV}-src.jar"
+SRC_URI = "http://downloads.sourceforge.net/junit/junit-${PV}-src.jar;subdir=${BPN}"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}/${BPN}"
 
 inherit java-library
 
@@ -15,10 +15,7 @@ DEPENDS = "fastjar-native"
 do_compile() {
   mkdir -p build
 
-	# Workaround for jamvm.
-	bcp=${STAGING_DATADIR_NATIVE}/classpath/glibj.zip
-
-  javac -source 5.0 -bootclasspath $bcp -sourcepath . -d build `find . -name "*.java"`
+  javac -source 1.5 -sourcepath . -d build `find . -name "*.java"`
 
   fastjar -C build -c -f ${JARFILENAME} .
 }

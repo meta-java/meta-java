@@ -5,9 +5,9 @@ LICENSE = "CPL-1.0"
 LIC_FILES_CHKSUM = "file://cpl-v10.html;md5=67a4b75d42edcbd82d2878eba913691b"
 PR = "r1"
 
-SRC_URI = "http://downloads.sourceforge.net/junit/junit${PV}.zip"
+SRC_URI = "https://downloads.sourceforge.net/junit/junit${PV}.zip"
 
-S = "${WORKDIR}/junit${PV}"
+S = "${UNPACKDIR}/junit${PV}"
 
 DEPENDS += "unzip-native"
 
@@ -27,9 +27,6 @@ addtask unpackpost before do_deletebinaries after do_unpack
 
 do_compile() {
   mkdir -p build
-
-	# Workaround for jamvm.
-	#bcp=${STAGING_DATADIR_NATIVE}/classpath/glibj.zip
 
   javac -sourcepath src -d build `find src -name "*.java"`
 

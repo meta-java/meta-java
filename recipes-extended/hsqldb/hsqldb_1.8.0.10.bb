@@ -1,14 +1,25 @@
 SUMMARY = "Lightweight 100% Java SQL Database Engine"
-# BSD-like
-LICENSE = "HypersonicSQL"
-LIC_FILES_CHKSUM = "file://doc/hypersonic_lic.txt;md5=778452795343df6f459b725185966888"
-LIC_FILES_CHKSUM = "file://doc/hsqldb_lic.txt;md5=beb9a0581941064345aba5de7e519d53"
+LICENSE = "BSD-3-Clause AND LicenseRef-HypersonicSQL"
+LIC_FILES_CHKSUM = " \
+    file://doc/hsqldb_lic.txt;md5=beb9a0581941064345aba5de7e519d53 \
+    file://doc/hypersonic_lic.txt;md5=778452795343df6f459b725185966888 \
+"
+NO_GENERIC_LICENSE[HypersonicSQL] = "doc/hypersonic_lic.txt"
 AUTHOR = "HSQLDB Development Group"
 HOMEPAGE = "http://hsqldb.org"
 
-SRC_URI = "${SOURCEFORGE_MIRROR}/hsqldb/hsqldb_1_8_0_10.zip"
+SRC_URI = " \
+    ${SOURCEFORGE_MIRROR}/hsqldb/hsqldb_1_8_0_10.zip \
+    file://0001-jdbc-enable-the-JDBC-4.0-methods.patch \
+    file://0002-jdbc-add-the-JDBC-4.1-methods.patch \
+    file://0003-Ignore-SCRIPT-commands-in-script-and-log-files.patch \
+    file://0004-LockFile-backport-from-1.8.1.patch \
+    file://0005-Read-textdb.allow_full_path-only-as-a-system-property.patch \
+    file://0006-No-text-table-files-for-a-database-with-custom-file-access.patch \
+    file://0007-Do-not-allow-all-Java-methods-by-default.patch \
+"
 
-S = "${WORKDIR}/${PN}"
+S = "${UNPACKDIR}/${PN}"
 
 inherit java-library
 
@@ -20,7 +31,7 @@ do_compile() {
 
     oe_makeclasspath cp -s servlet-api-2.4
 
-    javac -sourcepath src -cp $cp -d build `find src -name "*.java" -and -not -wholename "*test*"`
+    javac -sourcepath src -cp $cp -d classes `find src -name "*.java" -and -not -wholename "*test*"`
 
     mkdir -p classes/org/hsqldb/util
     mkdir -p classes/org/hsqldb/util/sqltool

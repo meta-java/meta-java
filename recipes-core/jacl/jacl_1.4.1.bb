@@ -1,5 +1,6 @@
 SUMMARY = "Tcl interpreter for Java"
-LICENSE = "UCB & SUN & AMD & CDS"
+LICENSE = "LicenseRef-UCB AND LicenseRef-SUN AND LicenseRef-AMD AND LicenseRef-CDS"
+NO_GENERIC_LICENSE[UCB] = "license.ucb"
 LIC_FILES_CHKSUM = " \
                     file://license.ucb;md5=997c6617d2f2a747e39945c0f2d1a264 \
                     file://license.terms;md5=ce3ac33515250b3a438b2633ccb29aac \
@@ -9,11 +10,11 @@ LIC_FILES_CHKSUM = " \
 
 HOMEPAGE = "http://sourceforge.net/projects/tcljava"
 
-SRC_URI = "http://downloads.sourceforge.net/tcljava/jacl${PV}.tar.gz"
+SRC_URI = "https://downloads.sourceforge.net/tcljava/jacl${PV}.tar.gz"
 
 inherit java-library
 
-S = "${WORKDIR}/jacl${PV}"
+S = "${UNPACKDIR}/jacl${PV}"
 
 do_compile() {
   mkdir -p build

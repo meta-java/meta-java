@@ -1,6 +1,18 @@
 # AGENTS.md — meta-java
 
-Guidance for AI agents working in the `meta-java` repository.
+Guidance for AI agents working in the `meta-java` repository, on the
+`wrynose` (6.0) stable branch.
+
+## Stable branch rules
+
+- Only backports of commits already merged on master, fixes for
+  problems that do not exist on master, and security fixes. No new
+  features or version upgrades; those go to master.
+- Backport with `git cherry-pick -x <master-sha>` so the commit carries
+  a `(cherry picked from commit <sha>)` line. Adapt the change to what
+  wrynose provides rather than pulling in newer OE-Core/BitBake features.
+- Base work on `origin/wrynose` and test against the wrynose branches of
+  openembedded-core and meta-openembedded.
 
 ## Making changes
 
@@ -16,8 +28,8 @@ Guidance for AI agents working in the `meta-java` repository.
     If the commit touches multiple recipes, list them comma separated,
     e.g. `jsch,xerces-j:`.
     Check `git log --oneline <path>` for the prefix convention already in use.
-  - Do **not** put the `[meta-java]` tag in the commit summary line; it
-    belongs in the email subject only (see below).
+  - Do **not** put the `[meta-java]` or `[wrynose]` tags in the commit
+    summary line; they belong in the email subject only (see below).
   - Body explains what/why/how, and how it was tested.
   - Prefer explaining *why* a change was made over restating what's
     already visible in the diff, unless the diff is long/hard to follow
@@ -33,11 +45,11 @@ Guidance for AI agents working in the `meta-java` repository.
   - Use `Reported-by`, `Suggested-by`, `Tested-by`, `Reviewed-by`, `Cc` tags
     where relevant.
 - Email subject format:
-  - The layer tag comes first, directly followed by the `[PATCH]` tag with
-    no space between them: `[meta-java][PATCH 1/3] recipe: summary`.
+  - The layer tag comes first, then the branch tag and the `[PATCH]` tag,
+    with no spaces between them: `[meta-java][wrynose][PATCH 1/3] recipe: summary`.
   - Generate it with
-    `git format-patch --subject-prefix="meta-java][PATCH" <upstream>`; add
-    `-v2` etc. for rerolls (`[meta-java][PATCH v2 x/y]`).
+    `git format-patch --subject-prefix="meta-java][wrynose][PATCH" origin/wrynose`;
+    add `-v2` etc. for rerolls (`[meta-java][wrynose][PATCH v2 x/y]`).
 - Patch files added to a recipe must carry an `Upstream-Status:` line.
 - Build-test every changed recipe. For changes to the JDK/JRE, also run the
   OEQA runtime tests in lib/oeqa/runtime/cases with testimage (see README).

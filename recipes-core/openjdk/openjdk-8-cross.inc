@@ -74,6 +74,13 @@ EXTRA_OECONF:append = "\
     ${@jdk_configure_options(d)} \
 "
 
+# OpenJDK compiles with -fstack-protector but does not pass it when linking,
+# so gcc never adds -lssp_nonshared on musl:
+# check_code.c:3870: undefined reference to `__stack_chk_fail_local'
+# Pass the flag, not the library: LDFLAGS also reaches the host g++ that
+# links HotSpot's adlc, and the host has no libssp_nonshared.
+LDFLAGS:append:libc-musl = " -fstack-protector"
+
 do_configure:prepend() {
     export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS}"
     export ${@jdk_environment_options(d)}
